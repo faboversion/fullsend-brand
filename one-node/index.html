@@ -140,6 +140,8 @@ details p{margin:12px 0 0;color:#c5bdb1;max-width:760px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:12px;font:700 15px "Public Sans",sans-serif;text-decoration:none;border:1px solid var(--line);background:rgba(11,10,13,.55)}
 .btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.live{display:none!important}html.launched .live{display:block!important}html.launched .pill.live{display:inline-flex!important}html.launched .pre{display:none!important}
+.price{font:900 clamp(48px,8vw,84px)/1 Archivo,sans-serif;margin:18px 0 6px;letter-spacing:-.02em}
 .beta{max-width:560px;margin:0 auto;text-align:left}
 .beta .row{display:flex;gap:10px;flex-wrap:wrap}
 .beta input[type=email]{flex:1 1 240px;min-width:0;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(11,10,13,.7);color:var(--fg);font:500 16px "Public Sans",sans-serif;outline:none}
@@ -186,7 +188,7 @@ footer a{text-decoration:none}
         <span lang="de">Von flachem Log zum fertigen Look, in einem einzigen Node. Kamera-Umrechnung, Looks, Halation, Bloom, Grain und Feinschliff an einem Ort. Gemacht für FPV, Action-Cams und alle, die lieber fliegen als graden.</span>
         <span lang="en">From flat log to a finished look in a single node. Camera conversion, looks, halation, bloom, grain and fine-tuning in one place. Made for FPV, action cams and everyone who would rather fly than grade.</span>
       </p>
-      <a class="pill" href="#beta" style="text-decoration:none"><i></i><span lang="de">Gratis-Beta: jetzt eintragen</span><span lang="en">Free beta: sign up now</span></a>
+      <a class="pill pre" href="#kaufen" style="text-decoration:none"><i></i><span lang="de">Erscheint am 1. Februar · CHF 99</span><span lang="en">Launches 1 February · CHF 99</span></a><a class="pill live" href="https://onenode-license.fabian-maissen.workers.dev/buy" style="text-decoration:none"><i></i><span lang="de">Jetzt kaufen · CHF 99</span><span lang="en">Buy now · CHF 99</span></a>
       <a class="scroll" href="#vergleich"><span lang="de">Ansehen</span><span lang="en">See it</span></a>
     </div>
   </section>
@@ -372,30 +374,27 @@ footer a{text-decoration:none}
         <details><summary><span lang="de">Was passiert bei Updates?</span><span lang="en">What about updates?</span></summary><p><span lang="de">Updates sind in der Lizenz enthalten. Neue Looks werden automatisch installiert, neue Versionen meldet das Plugin selbst.</span><span lang="en">Updates are included with your licence. New looks install automatically and the plugin tells you about new versions.</span></p></details>
         <details><summary><span lang="de">Auf wie vielen Computern kann ich es nutzen?</span><span lang="en">How many computers can I use it on?</span></summary><p><span lang="de">Eine Lizenz gilt für zwei Computer, zum Beispiel deinen Laptop und deinen Schnittrechner.</span><span lang="en">One licence covers two computers, your laptop and your editing machine for example.</span></p></details>
         <details><summary><span lang="de">Funktioniert es auch ohne Log-Material?</span><span lang="en">Does it work without log footage?</span></summary><p><span lang="de">Ja. Mit «Normal / Flat (Rec.709)» funktionieren alle Looks und Werkzeuge auch mit normalem Material von jeder Kamera.</span><span lang="en">Yes. With "Normal / Flat (Rec.709)", all looks and tools work with normal footage from any camera.</span></p></details>
-        <details><summary><span lang="de">Wann kann ich ONE NODE kaufen?</span><span lang="en">When can I buy ONE NODE?</span></summary><p><span lang="de">Bald. Folge <a href="https://www.instagram.com/faboversion/" target="_blank" rel="noopener">@faboversion</a> auf Instagram, dort erfährst du es zuerst.</span><span lang="en">Soon. Follow <a href="https://www.instagram.com/faboversion/" target="_blank" rel="noopener">@faboversion</a> on Instagram to hear first.</span></p></details>
+        <details><summary><span lang="de">Was kostet ONE NODE?</span><span lang="en">How much is ONE NODE?</span></summary><p><span lang="de">CHF 99, einmalig. Kein Abo: Die Lizenz gilt für immer, für zwei Computer, mit allen Updates. Erhältlich ab dem 1. Februar 2027 hier auf dieser Seite.</span><span lang="en">CHF 99, once. No subscription: the licence is yours for good, for two computers, with all updates. Available from 1 February 2027 right here on this page.</span></p></details>
       </div>
     </div>
   </section>
 
-  <!-- SOON -->
-  <section class="soon" id="beta">
+  <!-- BUY -->
+  <section class="soon" id="kaufen">
     <div class="wrap reveal">
-      <span class="pill"><i></i><span lang="de">Gratis-Beta · 1.–31. Dezember</span><span lang="en">Free beta · 1–31 December</span></span>
-      <h2 class="disp" style="margin-top:26px"><span lang="de">Teste vor<br>allen anderen.</span><span lang="en">Test it<br>before anyone.</span></h2>
-      <p class="lead"><span lang="de">Trag dich bis zum 30. November ein. Am 1. Dezember bekommst du den Download und einen Aktivierungscode, mit dem du ONE NODE den ganzen Dezember gratis nutzt. Dazu 20 % Rabatt zum Release am 1. Februar.</span><span lang="en">Sign up by 30 November. On 1 December you get the download and an activation code to use ONE NODE free all December, plus 20% off at the release on 1 February.</span></p>
-      <form class="beta" id="betaForm" novalidate>
-        <div class="row">
-          <input type="email" name="email" required autocomplete="email" placeholder="deine@email.ch" aria-label="E-Mail">
-          <button class="btn solid" type="submit"><span lang="de">Eintragen</span><span lang="en">Sign up</span></button>
-        </div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="ok"><input type="checkbox" name="consent" value="1" required>
-          <span lang="de">Ich bin einverstanden, dass Full Send Brand mir zur Beta und zum Release von ONE NODE E-Mails schickt. Abmelden geht jederzeit. <a href="/datenschutz/">Datenschutz</a></span>
-          <span lang="en">I agree that Full Send Brand may e-mail me about the ONE NODE beta and release. Unsubscribe any time. <a href="/datenschutz/">Privacy</a></span></label>
-        <p class="msg" id="betaMsg" role="status" aria-live="polite"></p>
-      </form>
-      <div class="closed" id="betaClosed" hidden>
-        <p class="lead"><span lang="de">Die Anmeldung zur Beta ist geschlossen. ONE NODE erscheint am 1. Februar.</span><span lang="en">Beta sign-up is closed. ONE NODE launches on 1 February.</span></p>
+      <div class="pre">
+        <span class="pill"><i></i><span lang="de">Release · 1. Februar 2027</span><span lang="en">Release · 1 February 2027</span></span>
+        <h2 class="disp" style="margin-top:26px"><span lang="de">Bald<br>erhältlich.</span><span lang="en">Coming<br>soon.</span></h2>
+        <p class="lead"><span lang="de">ONE NODE erscheint am 1. Februar. Lifetime-Lizenz für CHF 99: einmal zahlen, für immer nutzen, auf zwei Computern, alle Updates inklusive. Ab dem 1. Februar kannst du hier direkt kaufen.</span><span lang="en">ONE NODE launches on 1 February. Lifetime licence for CHF 99: pay once, use it for good, on two computers, all updates included. From 1 February you can buy it right here.</span></p>
+        <p class="lead" style="margin-top:14px"><span lang="de">Beta-Tester: Mit dem Code aus deiner Beta-E-Mail bekommst du im Februar 20 % Rabatt.</span><span lang="en">Beta testers: the code from your beta e-mail gets you 20% off in February.</span></p>
+      </div>
+      <div class="live">
+        <span class="pill"><i></i><span lang="de">Lifetime-Lizenz</span><span lang="en">Lifetime licence</span></span>
+        <h2 class="disp" style="margin-top:26px"><span lang="de">Hol dir<br>ONE NODE.</span><span lang="en">Get<br>ONE NODE.</span></h2>
+        <p class="price">CHF 99</p>
+        <p class="lead"><span lang="de">Einmal zahlen, für immer nutzen. Zwei Computer, Mac und Windows, alle Updates inklusive. Dein Aktivierungscode kommt sofort nach dem Kauf per E-Mail.</span><span lang="en">Pay once, use it for good. Two computers, Mac and Windows, all updates included. Your activation code arrives by e-mail right after purchase.</span></p>
+        <div class="btns" style="margin-top:26px"><a class="btn solid" href="https://onenode-license.fabian-maissen.workers.dev/buy"><span lang="de">Jetzt kaufen</span><span lang="en">Buy now</span></a></div>
+        <p class="lead" style="margin-top:16px;font-size:14px"><span lang="de">Rabattcode? Den gibst du an der Kasse ein.</span><span lang="en">Got a discount code? Enter it at checkout.</span></p>
       </div>
       <div class="btns" style="margin-top:30px">
         <a class="btn" href="https://www.instagram.com/faboversion/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@faboversion</a>
@@ -423,24 +422,8 @@ footer a{text-decoration:none}
   document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
   setLang(L);
 
-  // beta sign-up (until 30 Nov 2026, 24:00 Swiss time)
-  var bf=document.getElementById('betaForm'),bm=document.getElementById('betaMsg');
-  var T={de:{email:'Bitte gib eine gültige E-Mail-Adresse ein.',consent:'Bitte bestätige die Einwilligung.',rate:'Zu viele Versuche. Bitte später nochmals.',closed:'Die Anmeldung ist geschlossen.',err:'Das hat nicht geklappt. Bitte nochmals versuchen oder an support@fullsend-brand.com schreiben.',ok:'Du bist dabei! Wir haben dir eine Bestätigung geschickt. Am 1. Dezember kommt dein Code.',again:'Du bist bereits eingetragen. Am 1. Dezember kommt dein Code.'},
-         en:{email:'Please enter a valid e-mail address.',consent:'Please tick the consent box.',rate:'Too many attempts. Please try again later.',closed:'Sign-up is closed.',err:'That did not work. Please try again or write to support@fullsend-brand.com.',ok:"You're in! We've sent you a confirmation. Your code arrives on 1 December.",again:"You're already signed up. Your code arrives on 1 December."}};
-  function say(k,good){bm.textContent=T[L][k];bm.className='msg '+(good?'good':'bad')}
-  if(Date.now()>=Date.parse('2026-11-30T23:00:00Z')){bf.hidden=true;document.getElementById('betaClosed').hidden=false}
-  bf.addEventListener('submit',function(e){
-    e.preventDefault();
-    var fd=new FormData(bf),em=String(fd.get('email')||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return say('email');
-    if(!fd.get('consent'))return say('consent');
-    var b=bf.querySelector('button');b.disabled=true;bm.textContent='…';bm.className='msg';
-    var body=new URLSearchParams({email:em,lang:L,consent:'1',website:fd.get('website')||''});
-    fetch('https://onenode-license.fabian-maissen.workers.dev/beta-signup',{method:'POST',body:body})
-      .then(function(r){return r.json()})
-      .then(function(j){if(j.ok){say(j.already?'again':'ok',true);bf.reset()}else{say(T[L][j.error]?j.error:'err');b.disabled=false}})
-      .catch(function(){say('err');b.disabled=false});
-  });
+  // launch: 1 Feb 2027, 00:00 Swiss time -> buy button
+  if(Date.now()>=Date.parse('2027-01-31T23:00:00Z'))document.documentElement.classList.add('launched');
 
   // nav background
   var nav=document.getElementById('nav');
