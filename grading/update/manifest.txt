@@ -1,10 +1,10 @@
 FSGU1
 version=1.8.0
-looks_rev=3
-looks_url=https://fullsend-brand.com/grading/update/looks-3.fsl
-looks_sha512=45bbffdb72114c2bbed75d88bcedf2a406069822e294d072c34b4b5e675e01bf817fcefab761745e602dd8b05d05a1a2c1d936e71ec150187a70fd94b0a514e8
+looks_rev=4
+looks_url=https://fullsend-brand.com/grading/update/looks-4.fsl
+looks_sha512=c2dc9de8a737c03095ffa148e93e6691ce6cbfbb58e8d5d08f0390a34c557623c2d5a164c6df4d9bcc2ab060ec733e10953bdfd8749e5a439e5f7f260a0b4f2f
 mac=https://fullsend-brand.com/grading/update/ONE-NODE-1.8.0-mac.pkg
 win=https://fullsend-brand.com/grading/update/ONE-NODE-1.8.0-win-Setup.exe
 download=https://fullsend-brand.com/
-notes=New Instagram Reel preview, online activation, Sky Auto Mask removed
-sig=70760c9cf5794db774872b42597df6038c3693231f0eb467d2f215569a1bb12a2b97dc1a8af9df19182b730da1f1826b318e3de40bb928131cffeac8afefe208
+notes=19 new looks
+sig=192604c3a34c10de8e69a9588a9a6a70fea9590681bb3c0be5ed9ccc883f7b61d1c2ef1e8828806126b86ed2299639680ea66976476bfc431d5daef289632700
