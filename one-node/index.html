@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ONE NODE – One node. Complete grade. | Full Send</title>
-<meta name="description" content="ONE NODE ist das Grading-Plugin für DaVinci Resolve von Full Send Brand: Kamera-Umrechnung, 24 Looks, Halation, Bloom, Grain und mehr in einem einzigen Node. Bald erhältlich.">
+<meta name="description" content="ONE NODE ist das Grading-Plugin für DaVinci Resolve von Full Send Brand: Kamera-Umrechnung, 43 Looks, Halation, Bloom, Grain und mehr in einem einzigen Node. Bald erhältlich.">
 <meta property="og:title" content="ONE NODE – One node. Complete grade.">
 <meta property="og:description" content="Grading-Plugin für DaVinci Resolve. Von Log zu fertig in einem einzigen Node. Bald erhältlich.">
 <meta property="og:image" content="https://fullsend-brand.com/one-node/img/og.jpg">
@@ -198,7 +198,7 @@ footer a{text-decoration:none}
     <div class="wrap reveal">
       <div class="stat"><b>1</b><span lang="de">Node</span><span lang="en">Node</span></div>
       <div class="stat"><b>7</b><span lang="de">Kamera-Profile</span><span lang="en">Camera profiles</span></div>
-      <div class="stat"><b>24</b><span lang="de">Looks</span><span lang="en">Looks</span></div>
+      <div class="stat"><b>43</b><span lang="de">Looks</span><span lang="en">Looks</span></div>
       <div class="stat"><b>2</b><span lang="de">Computer pro Lizenz</span><span lang="en">Computers per licence</span></div>
     </div>
   </section>
@@ -239,7 +239,7 @@ footer a{text-decoration:none}
       </div>
       <div class="grid">
         <div class="f reveal"><span class="n">01</span><h3><span lang="de">Kamera-Umrechnung</span><span lang="en">Camera conversion</span></h3><p><span lang="de">Wähle deine Kamera, und ONE NODE rechnet D-Log M, GP-Log oder D-Cinelike sauber in Rec.709 um. Ohne LUT-Suche.</span><span lang="en">Pick your camera and ONE NODE converts D-Log M, GP-Log or D-Cinelike cleanly to Rec.709. No LUT hunting.</span></p></div>
-        <div class="f reveal"><span class="n">02</span><h3><span lang="de">24 Looks</span><span lang="en">24 looks</span></h3><p><span lang="de">Natural, Cinematic, Moody und Creative, abgestimmt auf jede Kamera. Mit Stärke-Regler und Look-Kategorien.</span><span lang="en">Natural, cinematic, moody and creative, tuned for every camera. With intensity control and look categories.</span></p></div>
+        <div class="f reveal"><span class="n">02</span><h3><span lang="de">43 Looks</span><span lang="en">43 looks</span></h3><p><span lang="de">Natural, Cinematic, Moody und Creative, abgestimmt auf jede Kamera. Mit Stärke-Regler und Look-Kategorien.</span><span lang="en">Natural, cinematic, moody and creative, tuned for every camera. With intensity control and look categories.</span></p></div>
         <div class="f reveal"><span class="n">03</span><h3>Cinematic Mode</h3><p><span lang="de">Filmischer Kontrast und Farbtrennung auf Knopfdruck, auf Wunsch mit Kinobalken.</span><span lang="en">Filmic contrast and colour separation at a click, with optional cinema bars.</span></p></div>
         <div class="f reveal"><span class="n">04</span><h3>Halation &amp; Bloom</h3><p><span lang="de">Der warme Schein um Lichter, wie bei echtem Film. Fein dosierbar mit Radius und Schwelle.</span><span lang="en">The warm glow around highlights, like real film. Fine control over radius and threshold.</span></p></div>
         <div class="f reveal"><span class="n">05</span><h3>Film Grain</h3><p><span lang="de">Organisches Korn in Menge und Grösse, damit digitale Bilder lebendig wirken.</span><span lang="en">Organic grain in amount and size, so digital footage feels alive.</span></p></div>
@@ -275,6 +275,11 @@ footer a{text-decoration:none}
           <button type="button" data-look="13">Dive Bomb</button>
           <button type="button" data-look="5">Alpine</button>
           <button type="button" data-look="21">Power Loop</button>
+          <button type="button" data-look="40">Gap Shot</button>
+          <button type="button" data-look="25">Night Ops</button>
+          <button type="button" data-look="37">Matty Flip</button>
+          <button type="button" data-look="38">Soft Landing</button>
+          <button type="button" data-look="32">Top Speed</button>
         </div>
       </div>
     </div>
@@ -459,7 +464,7 @@ footer a{text-decoration:none}
   load('sea');requestAnimationFrame(draw);
 
   // looks
-  var NAMES={log:'GP-Log',0:'Full Send',16:'Afterburner',19:'Split-S',1:'First Light',4:'Dead Stick',13:'Dive Bomb',5:'Alpine',21:'Power Loop'};
+  var NAMES={log:'GP-Log',0:'Full Send',16:'Afterburner',19:'Split-S',1:'First Light',4:'Dead Stick',13:'Dive Bomb',5:'Alpine',21:'Power Loop',40:'Gap Shot',25:'Night Ops',37:'Matty Flip',38:'Soft Landing',32:'Top Speed'};
   var img=document.getElementById('lookA'),tag=document.getElementById('lookTag');
   Object.keys(NAMES).forEach(function(k){var i=new Image();i.src='/one-node/img/look-'+k+'.webp'});
   document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){var k=b.dataset.look;img.src='/one-node/img/look-'+k+'.webp';tag.textContent=NAMES[k];
