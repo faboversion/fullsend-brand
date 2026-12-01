@@ -1,10 +1,10 @@
 FSGU1
-version=1.8.0
+version=1.9.0
 looks_rev=4
 looks_url=https://fullsend-brand.com/grading/update/looks-4.fsl
 looks_sha512=c2dc9de8a737c03095ffa148e93e6691ce6cbfbb58e8d5d08f0390a34c557623c2d5a164c6df4d9bcc2ab060ec733e10953bdfd8749e5a439e5f7f260a0b4f2f
-mac=https://fullsend-brand.com/grading/update/ONE-NODE-1.8.0-mac.pkg
-win=https://fullsend-brand.com/grading/update/ONE-NODE-1.8.0-win-Setup.exe
+mac=https://fullsend-brand.com/grading/update/ONE-NODE-1.9.0-mac.pkg
+win=https://fullsend-brand.com/grading/update/ONE-NODE-1.9.0-win-Setup.exe
 download=https://fullsend-brand.com/
-notes=19 new looks
-sig=192604c3a34c10de8e69a9588a9a6a70fea9590681bb3c0be5ed9ccc883f7b61d1c2ef1e8828806126b86ed2299639680ea66976476bfc431d5daef289632700
+notes=Look Finder: one click suggests the best look for your shot. 43 looks in one list.
+sig=39d7592b68f8ad072f538f0970b1489651ac87d99aa238aafa4b63dffa1a7f424c1de649e2d1f2fd8620c91c916bc0f77a842d1ee21acec57429846ec9cf8e00
