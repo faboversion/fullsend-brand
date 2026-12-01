@@ -90,6 +90,15 @@ section{position:relative;padding-block:clamp(70px,10vw,130px)}
 .lookimg{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:8/7;background:#000}
 .lookimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 .lookimg .tag{position:absolute;left:16px;bottom:16px;padding:8px 12px;border-radius:8px;background:rgba(11,10,13,.72);font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.lookctl{display:flex;align-items:center;gap:12px;margin-top:18px}
+.lookctl input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--red) var(--p,2%),rgba(239,233,223,.16) var(--p,2%));outline:none;touch-action:none}
+.lookctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--fg);border:4px solid var(--red);cursor:grab}
+.lookctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--fg);border:4px solid var(--red);cursor:grab}
+.lookctl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(229,72,59,.4)}
+.lnav{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font:400 26px/1 "Public Sans",sans-serif;background:rgba(11,10,13,.5)}
+.lnav:focus-visible{outline:2px solid var(--red)}
+.lookhint{margin:12px 0 0;font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--mute)}
+.lookimg{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}.lookimg img,.lookimg .tag{pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips button{all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font:600 14px "Public Sans",sans-serif;background:rgba(11,10,13,.5)}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -257,30 +266,23 @@ footer a{text-decoration:none}
   <!-- LOOKS -->
   <section id="looks">
     <div class="wrap looks">
-      <div class="lookimg reveal" id="lookimg">
-        <img id="lookA" src="/one-node/img/look-0.webp" alt="">
+      <div class="reveal">
+      <div class="lookimg" id="lookimg">
+        <img id="lookA" src="/one-node/img/look-0.webp" alt="" draggable="false">
         <span class="tag" id="lookTag">Full Send</span>
       </div>
+        <div class="lookctl">
+          <button type="button" class="lnav" id="lookPrev" aria-label="Previous look">&#8249;</button>
+          <input type="range" id="lookRange" min="0" max="43" step="1" value="1" aria-label="Look">
+          <button type="button" class="lnav" id="lookNext" aria-label="Next look">&#8250;</button>
+        </div>
+        <p class="lookhint"><span id="lookCount">1 / 43</span> · <span lang="de">Regler ziehen oder auf dem Bild wischen</span><span lang="en">Drag the slider or swipe the picture</span></p>
+      </div>
       <div class="reveal">
-        <span class="eyebrow"><span lang="de">Ein Clip, viele Stimmungen</span><span lang="en">One clip, many moods</span></span>
+        <span class="eyebrow"><span lang="de">Ein Bild, 43 Stimmungen</span><span lang="en">One picture, 43 moods</span></span>
         <h2 class="disp"><span lang="de">Finde deinen Look.</span><span lang="en">Find your look.</span></h2>
         <p class="lead"><span lang="de">Dasselbe Bild in verschiedenen ONE NODE Looks. Ein Klick, und die ganze Stimmung kippt. Oder du lässt dir vom Look-Finder direkt den passenden Look vorschlagen.</span><span lang="en">The same picture in different ONE NODE looks. One click and the whole mood shifts. Or let the Look Finder suggest the best match for you.</span></p>
-        <div class="chips" id="chips">
-          <button type="button" class="log" data-look="log">ORIGINAL</button>
-          <button type="button" data-look="0" aria-pressed="true">Full Send</button>
-          <button type="button" data-look="16">Afterburner</button>
-          <button type="button" data-look="19">Split-S</button>
-          <button type="button" data-look="1">First Light</button>
-          <button type="button" data-look="4">Dead Stick</button>
-          <button type="button" data-look="13">Dive Bomb</button>
-          <button type="button" data-look="5">Alpine</button>
-          <button type="button" data-look="21">Power Loop</button>
-          <button type="button" data-look="40">Gap Shot</button>
-          <button type="button" data-look="25">Night Ops</button>
-          <button type="button" data-look="37">Matty Flip</button>
-          <button type="button" data-look="38">Soft Landing</button>
-          <button type="button" data-look="32">Top Speed</button>
-        </div>
+
       </div>
     </div>
   </section>
@@ -464,11 +466,24 @@ footer a{text-decoration:none}
   load('sea');requestAnimationFrame(draw);
 
   // looks
-  var NAMES={log:'Original',0:'Full Send',16:'Afterburner',19:'Split-S',1:'First Light',4:'Dead Stick',13:'Dive Bomb',5:'Alpine',21:'Power Loop',40:'Gap Shot',25:'Night Ops',37:'Matty Flip',38:'Soft Landing',32:'Top Speed'};
+  var NAMES={'log': 'Original', '0': 'Full Send', '1': 'First Light', '2': 'Whiteout', '3': 'Golden Dive', '4': 'Dead Stick', '5': 'Alpine', '6': 'Bando', '7': 'Freefall', '8': 'Low Batt', '9': 'Prop Wash', '10': 'Signal Lost', '11': 'Failsafe', '12': 'Cinewhoop', '13': 'Dive Bomb', '14': 'Blackout', '15': 'Punch Out', '16': 'Afterburner', '17': 'Proximity', '18': 'Hang Time', '19': 'Split-S', '20': 'Tree Dive', '21': 'Power Loop', '22': 'Cloud Surf', '23': 'Launch Pad', '24': 'Throttle Cut', '25': 'Night Ops', '26': 'Tarmac', '27': 'Sun Chaser', '28': 'Headwind', '29': 'Treeline', '30': 'Rooftop', '31': 'Ice Line', '32': 'Top Speed', '33': 'Overdrive', '34': 'Low Pass', '35': 'Sunset Run', '36': 'High Voltage', '37': 'Matty Flip', '38': 'Soft Landing', '39': 'Red Zone', '40': 'Gap Shot', '41': 'Black Box', '42': 'Clean Line'};
   var img=document.getElementById('lookA'),tag=document.getElementById('lookTag');
-  Object.keys(NAMES).forEach(function(k){var i=new Image();i.src='/one-node/img/look-'+k+'.webp'});
-  document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){var k=b.dataset.look;img.src='/one-node/img/look-'+k+'.webp';tag.textContent=NAMES[k];
-    document.querySelectorAll('#chips button').forEach(function(c){c.setAttribute('aria-pressed',c===b)})}});
+  var rng=document.getElementById('lookRange'),cnt=document.getElementById('lookCount'),N=43,cur=1;
+  function key(v){return v===0?'log':String(v-1)}
+  function src(v){return '/one-node/img/look-'+key(v)+'.webp'}
+  function pre(v){for(var d=-2;d<=2;d++){var w=v+d;if(w>=0&&w<=N){var im=new Image();im.src=src(w)}}}
+  function show(v){v=Math.max(0,Math.min(N,v|0));if(v===cur&&img.getAttribute('src')===src(v))return;cur=v;img.src=src(v);tag.textContent=NAMES[key(v)];
+    rng.value=v;rng.style.setProperty('--p',(v/N*100)+'%');cnt.textContent=v===0?'Original':v+' / '+N;pre(v)}
+  rng.addEventListener('input',function(){show(+rng.value)});
+  document.getElementById('lookPrev').onclick=function(){show(cur-1)};
+  document.getElementById('lookNext').onclick=function(){show(cur+1)};
+  rng.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(cur+(e.key==='ArrowRight'?1:-1))}});
+  // swipe / drag on the picture: every 40 px is one look
+  (function(){var box=document.getElementById('lookimg'),x0=null,v0=0;
+    box.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')e.preventDefault();x0=e.clientX;v0=cur;try{box.setPointerCapture(e.pointerId)}catch(_){}});
+    box.addEventListener('pointermove',function(e){if(x0===null)return;show(v0+Math.round((e.clientX-x0)/40))});
+    function up(){x0=null}box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up)})();
+  show(1);pre(1);
 
   // log vs ONE NODE compare (stacked video: log on top, grade below); size is read from the video itself
   var cmp=document.getElementById('cmp'),cd=false,cmv=document.getElementById('cmv'),cmc=document.getElementById('cmc'),cmx=cmc.getContext('2d'),cx50=.5,cmVis=false,cmW=0,cmH=0,cmT=-1;
