@@ -264,9 +264,9 @@ footer a{text-decoration:none}
       <div class="reveal">
         <span class="eyebrow"><span lang="de">Ein Clip, viele Stimmungen</span><span lang="en">One clip, many moods</span></span>
         <h2 class="disp"><span lang="de">Finde deinen Look.</span><span lang="en">Find your look.</span></h2>
-        <p class="lead"><span lang="de">Derselbe GoPro-Clip in verschiedenen ONE NODE Looks. Ein Klick, und die ganze Stimmung kippt.</span><span lang="en">The same GoPro clip in different ONE NODE looks. One click and the whole mood shifts.</span></p>
+        <p class="lead"><span lang="de">Dasselbe Bild in verschiedenen ONE NODE Looks. Ein Klick, und die ganze Stimmung kippt. Oder du lässt dir vom Look-Finder direkt den passenden Look vorschlagen.</span><span lang="en">The same picture in different ONE NODE looks. One click and the whole mood shifts. Or let the Look Finder suggest the best match for you.</span></p>
         <div class="chips" id="chips">
-          <button type="button" class="log" data-look="log">GP-LOG</button>
+          <button type="button" class="log" data-look="log">ORIGINAL</button>
           <button type="button" data-look="0" aria-pressed="true">Full Send</button>
           <button type="button" data-look="16">Afterburner</button>
           <button type="button" data-look="19">Split-S</button>
@@ -443,7 +443,7 @@ footer a{text-decoration:none}
   document.addEventListener('visibilitychange',function(){if(document.hidden)bgv.pause();else{var p=bgv.play();if(p&&p.catch)p.catch(function(){})}});
 
   // before / after: one stacked video (log on top, grade below) drawn into a canvas
-  var CLIPS={sea:{w:1280,h:1120,log:'GP-Log',look:'Full Send'},mtn:{w:1280,h:1120,log:"D-Log M",look:"Full Send"},river:{w:1280,h:960,log:'D-Log M',look:'Full Send'}};
+  var CLIPS={sea:{w:1280,h:1120,log:'Original',look:'Full Send'},mtn:{w:1280,h:1120,log:"D-Log M",look:"Full Send"},river:{w:1280,h:960,log:'D-Log M',look:'Full Send'}};
   var ba=document.getElementById('ba'),cv=document.getElementById('bac'),cx=cv.getContext('2d'),v=document.getElementById('bav'),hd=document.getElementById('bah');
   var pos=.5,cur=null,visible=false;
   function load(k){cur=CLIPS[k];cv.width=cur.w;cv.height=cur.h;cv.style.setProperty('--ar',cur.w+'/'+cur.h);
@@ -464,7 +464,7 @@ footer a{text-decoration:none}
   load('sea');requestAnimationFrame(draw);
 
   // looks
-  var NAMES={log:'GP-Log',0:'Full Send',16:'Afterburner',19:'Split-S',1:'First Light',4:'Dead Stick',13:'Dive Bomb',5:'Alpine',21:'Power Loop',40:'Gap Shot',25:'Night Ops',37:'Matty Flip',38:'Soft Landing',32:'Top Speed'};
+  var NAMES={log:'Original',0:'Full Send',16:'Afterburner',19:'Split-S',1:'First Light',4:'Dead Stick',13:'Dive Bomb',5:'Alpine',21:'Power Loop',40:'Gap Shot',25:'Night Ops',37:'Matty Flip',38:'Soft Landing',32:'Top Speed'};
   var img=document.getElementById('lookA'),tag=document.getElementById('lookTag');
   Object.keys(NAMES).forEach(function(k){var i=new Image();i.src='/one-node/img/look-'+k+'.webp'});
   document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){var k=b.dataset.look;img.src='/one-node/img/look-'+k+'.webp';tag.textContent=NAMES[k];
