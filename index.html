@@ -1324,7 +1324,8 @@ let CP=null;try{const h=localStorage.getItem('fs-crew');if(localStorage.getItem(
 let CREW=!!CP;
 const r2=n=>Math.round(n*100)/100;
 const crewPct=id=>CP?(CP.item[id]||CP.pct):0;
-const discC=()=>CREW?r2(CART.reduce((a,x)=>a+x.chf*crewPct(x.id)/100,0)):0,discE=()=>CREW?r2(CART.reduce((a,x)=>a+(x.eur||0)*crewPct(x.id)/100,0)):0;
+const feeOf=x=>x.custom?CUSTOM_FEE:0;
+const discC=()=>CREW?r2(CART.reduce((a,x)=>a+(x.chf-feeOf(x))*crewPct(x.id)/100,0)):0,discE=()=>CREW?r2(CART.reduce((a,x)=>a+((x.eur||0)-feeOf(x))*crewPct(x.id)/100,0)):0;
 const shipC=()=>(CART.length&&r2(cartT()-discC())>=SHIP_FREE)?0:SHIP;
 const totC=()=>r2(cartT()-discC()+shipC()),totE=()=>r2(cartE()-discE()+shipC());
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
