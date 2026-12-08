@@ -345,8 +345,8 @@ footer .logo{width:110px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:min(1100px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:rgba(8,7,6,.78);backdrop-filter:blur(4px)}
 .dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.dlg .gal{background:var(--card);display:grid;grid-template-rows:auto auto}
-.dlg .stage{aspect-ratio:4/5;position:relative}
+.dlg .gal{background:var(--card);display:grid;grid-template-rows:auto auto;grid-template-columns:minmax(0,1fr);align-content:start;overflow:hidden;min-width:0}
+.dlg .stage{aspect-ratio:4/5;position:relative;width:100%;height:auto;min-width:0}
 .dlg .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5%;mix-blend-mode:multiply}
 .dlg .stage img.model{object-position:50% 22%}
 .dlg .stage img.photo{object-fit:cover;padding:0;mix-blend-mode:normal}
