@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-08",
  "drop": {
   "name": "First Light Early Access",
   "open": "2026-11-28T20:00:00+01:00",
@@ -305,6 +305,90 @@
    "sizeLabel": "Size",
    "colors": {
     "clear": "Clear / Black"
+   },
+   "pilot": false
+  },
+  "ws-tee": {
+   "name": "Shirt Winter Series 01",
+   "chf": 45,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "heather": "Heather Grey"
+   },
+   "pilot": false
+  },
+  "sw": {
+   "name": "Changer Sweater",
+   "chf": 45,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "grey": "Dark Grey",
+    "yellow": "Nispero Yellow",
+    "burgundy": "Burgundy"
+   },
+   "pilot": false
+  },
+  "vest": {
+   "name": "Sherpa Vest",
+   "chf": 80,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "burgundy": "Burgundy",
+    "desert": "Desert"
+   },
+   "pilot": false
+  },
+  "jk": {
+   "name": "Sherpa Jacket",
+   "chf": 90,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert",
+    "burgundy": "Burgundy"
    },
    "pilot": false
   }
