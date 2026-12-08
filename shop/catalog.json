@@ -8,7 +8,7 @@
  "currency": "chf",
  "shipping": {
   "chf": 15,
-  "freeFrom": 100
+  "freeFrom": 150
  },
  "crew": {
   "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
