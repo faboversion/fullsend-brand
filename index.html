@@ -382,6 +382,8 @@ dialog::backdrop{background:rgba(8,7,6,.78);backdrop-filter:blur(4px)}
 @keyframes bump{40%{transform:scale(1.12)}}
 .draftbar{background:var(--desert);color:#141210;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:6px 16px}
 .price{font:600 13px var(--mono);letter-spacing:.06em;color:var(--fg);margin-top:4px}
+.lim{font:500 11px var(--mono);letter-spacing:.06em;color:var(--burgundy);margin-top:4px}
+.lim.out{color:var(--fg);opacity:.6;text-decoration:line-through}
 .drop .price{color:var(--burgundy-fg)}
 .buy{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px}
 .buy .bp{font:800 26px/1 var(--display);font-stretch:115%}
@@ -938,30 +940,30 @@ const P=[
  {id:"sw",ws:1,cat:"Sweaters",name:"Changer Sweater",sub:"Winter Series 01",feat:T.sweat,v:[{c:"grey",n:"Dark Grey",img:["sw-grey-front","sw-grey-back"],model:[["m-swgrey-f1","f"],["m-swgrey-af","f"],["m-swgrey-ab","b"],["m-swgrey-cf","f"],["m-swgrey-cb","b"]]},{c:"yellow",n:"Nispero Yellow",img:["sw-yellow-front","sw-yellow-back"],model:[["m-swyellow-f","f"],["m-swyellow-b","b"]]},{c:"burgundy",n:"Burgundy",img:["sw-burgundy-front","sw-burgundy-back"],model:[["m-swburg-f","f"],["m-swburg-b","b"]]}],ed:["ed-sweaters"]},
  {id:"vest",ws:1,cat:"Jackets",name:"Sherpa Vest",sub:"Winter Series 01",feat:["Sleeveless Sherpa jacket",...T.sherpa],v:[{c:"black",n:"Black",img:["vest-black-front","vest-black-back"],model:[["m-vestblack-f","f"],["m-vestblack-b","b"]]},{c:"burgundy",n:"Burgundy",img:["vest-burgundy-front","vest-burgundy-back"],model:[["m-vestburg-f","f"],["m-vestburg-b","b"]]},{c:"desert",n:"Desert",img:["vest-desert-front","vest-desert-back"],model:[["m-vestdesert-f","f"],["m-vestdesert-b","b"]]}],ed:["ed-wsvest"]},
  {id:"jk",ws:1,cat:"Jackets",name:"Sherpa Jacket",sub:"Winter Series 01",feat:T.sherpa,v:[{c:"black",n:"Black",img:["jk-black-front","jk-black-back"],model:[["m-jkblack-f3","f"],["m-jkblack-sf","f"],["m-jkblack-sb","b"],["m-jkblack-f1","f"],["m-jkblack-b2","b"]]},{c:"desert",n:"Desert",img:["jk-desert-front","jk-desert-back"],model:[["m-jkdesert-f","f"]]},{c:"burgundy",n:"Burgundy",img:["jk-burgundy-front","jk-burgundy-back"],model:[["jk-burgundy-model-front","f"],["jk-burgundy-model-back","b"]]}],ed:["ed-sherpa"]},
- {id:"boxy",cat:"Early Access",tag:"Early Access",name:"Hoodie First Light Boxy",sub:"First Light · boxy fit · 400 g/m²",feat:T.boxy,v:[
+ {id:"boxy",cat:"First Light",tag:"Limited",name:"Hoodie First Light Boxy",sub:"First Light · boxy fit · 400 g/m²",feat:T.boxy,v:[
   {c:"heather",n:"Heather Grey",img:["boxy-grey-front","boxy-grey-back"],model:[["fl-grey-front","f"],["fl-grey-back","b"]]},
   {c:"stargazer",n:"Stargazer",img:["boxy-stargazer-front","boxy-stargazer-back"],model:[["m-boxy-stargazer-f","f"],["m-boxy-stargazer-b","b"]]},
   {c:"navy",n:"Navy Blue",img:["boxy-navy-front","boxy-navy-back"],model:[["fl-navy-front","f"],["fl-navy-back","b"]]},
   {c:"redearth",n:"Red Earth",img:["boxy-redearth-front","boxy-redearth-back"],model:[["m-boxy-redearth-f","f"],["m-boxy-redearth-b","b"]]}],ed:[]},
- {id:"flhood",cat:"Early Access",tag:"Early Access",name:"Hoodie First Light",sub:"First Light · classic fit",feat:T.hood,mc:"black",models:[["m2-flhood-f","f"],["m2-flhood-b","b"]],v:[
+ {id:"flhood",cat:"First Light",tag:"Limited",name:"Hoodie First Light",sub:"First Light · classic fit",feat:T.hood,mc:"black",models:[["m2-flhood-f","f"],["m2-flhood-b","b"]],v:[
   {c:"ash",n:"Grey",img:["flhood-grey-front","flhood-grey-back"]},
   {c:"desert",n:"Desert",img:["flhood-desert-front","flhood-desert-back"]},
   {c:"blueice",n:"Blue Ice",img:["flhood-blueice-front","flhood-blueice-back"]},
   {c:"redbrown",n:"Red Brown",img:["flhood-redbrown-front","flhood-redbrown-back"]},
   {c:"black",n:"Black",img:["flhood-black-front","flhood-black-back"]}],ed:[]},
- {id:"fltrain",cat:"Early Access",tag:"Early Access",name:"Sweatshirt Trainer First Light",sub:"First Light · zip jacket with stand-up collar",feat:T.train,mc:"green",models:[["m2-fltrain-f","f"],["m2-fltrain-b","b"]],v:[
+ {id:"fltrain",cat:"First Light",tag:"Limited",name:"Sweatshirt Trainer First Light",sub:"First Light · zip jacket with stand-up collar",feat:T.train,mc:"green",models:[["m2-fltrain-f","f"],["m2-fltrain-b","b"]],v:[
   {c:"black",n:"Black",img:["fltrain-black-front","fltrain-black-back"]},
   {c:"green",n:"Green",img:["fltrain-green-front","fltrain-green-back"]},
   {c:"heather",n:"Grey",img:["fltrain-heather-front","fltrain-heather-back"]},
   {c:"navy",n:"Navy Blue",img:["fltrain-navy-front","fltrain-navy-back"]}],ed:[]},
- {id:"flfree",cat:"Early Access",tag:"Early Access",name:"Shirt Freestyler First Light",note:"Back print only",noteLong:"Back print only, no print on the front.",sub:"First Light · back print",feat:T.tee,mc:"heritage",models:[["m2-flfree-b","b"]],v:[
+ {id:"flfree",cat:"First Light",tag:"Limited",name:"Shirt Freestyler First Light",note:"Back print only",noteLong:"Back print only, no print on the front.",sub:"First Light · back print",feat:T.tee,mc:"heritage",models:[["m2-flfree-b","b"]],v:[
   {c:"peche",n:"Fraiche Peche",img:["flfree-peche-back"]},
   {c:"black",n:"Black",img:["flfree-black-back"]},
   {c:"heritage",n:"Heritage Brown",img:["flfree-heritage-back"]},
   {c:"blue",n:"Blue",img:["flfree-blue-back"]},
   {c:"aloe",n:"Aloe",img:["flfree-aloe-back"]},
   {c:"teal",n:"Green",img:["flfree-green-back"]}],ed:[]},
- {id:"flcap",cat:"Early Access",tag:"Early Access",name:"Cap First Light",sub:"First Light · front print",mc:"sky",models:[["m3-flcap-f","f"]],feat:["5-panel snapback with plastic snap closure","Pre-curved visor","Reinforced front panel for shape retention","100% cotton"],v:[
+ {id:"flcap",cat:"First Light",tag:"Limited",name:"Cap First Light",sub:"First Light · front print",mc:"sky",models:[["m3-flcap-f","f"]],feat:["5-panel snapback with plastic snap closure","Pre-curved visor","Reinforced front panel for shape retention","100% cotton"],v:[
   {c:"stone",n:"Grey",img:["flcap-stone-front","flcap-stone-side","flcap-stone-back"]},
   {c:"sky",n:"Blue",img:["flcap-sky-front","flcap-sky-side","flcap-sky-back"]}],ed:[]},
  {id:"min",cat:"Shirts",name:"Shirt Minimal Edition",sub:"Small chest logo",mc:"desert",models:[["m2-min-f","f"]],feat:T.tee,v:[{c:"black",n:"Black",img:["tee-min-black"]},{c:"desert",n:"Desert",img:["tee-min-desert"]}],ed:["ed-minimal"]},
@@ -982,16 +984,17 @@ const t=s=>L==='de'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;
 const nViews=n=>n+' '+(L==='de'?(n>1?'Ansichten':'Ansicht'):(n>1?'views':'view'));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+let SOLD=new Set();const LIMITED=p=>!!(p.ws||p.cat==='First Light');
 function card(p){
   const el=document.createElement('article');el.className='prod';
   el.innerHTML=`<button class="plate" aria-label="${L==='de'?esc(p.name)+' ansehen':'View '+esc(p.name)}"></button>
-   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">CHF ${SHOP[p.id].chf}.–</div>`:""}</div><div class="sw"></div></div>`;
+   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">CHF ${SHOP[p.id].chf}.–</div>`:""}${LIMITED(p)?(SOLD.has(p.id)?`<div class="lim">${t('Sold out')}</div>`:`<div class="lim">${t('Limited to a few pieces')}</div>`):""}</div><div class="sw"></div></div>`;
   const plate=el.querySelector('.plate'),sw=el.querySelector('.sw'),sub=el.querySelector('.sub');
   let vi=Math.max(0,p.mc?p.v.findIndex(v=>v.c===p.mc):0),picked=false;
   const render=()=>{
     const v=p.v[vi];
     /* First Light: start with the model photo (one per product), the flat product shot on hover */
-    const pm=p.models||[];const hero=(!picked&&pm.length)?pm[0][0]:(p.cat==='Early Access'&&v.model?v.model[0][0]:null);
+    const pm=p.models||[];const hero=(!picked&&pm.length)?pm[0][0]:(p.cat==='First Light'&&v.model?v.model[0][0]:null);
     if(hero){
       plate.innerHTML=(p.tag?`<span class="tag">${esc(t(p.tag))}</span>`:'')+
         `<img class="main has-alt photo hero" src="${src(hero)}" alt="${esc(p.name)} ${esc(t('On model'))}" loading="lazy">`+
@@ -1011,7 +1014,7 @@ function card(p){
     [...sw.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===vi));
   };
   if(p.v.length>1)p.v.forEach((v,i)=>{const b=document.createElement('button');b.style.background=C[v.c];b.title=t(v.n);b.setAttribute('aria-label',t(v.n));b.onclick=()=>{vi=i;picked=true;render()};sw.appendChild(b)});
-  plate.onclick=()=>openDlg(p,vi,!!((p.models||[]).length||(p.v[vi].model&&p.cat==='Early Access')));
+  plate.onclick=()=>openDlg(p,vi,!!((p.models||[]).length||(p.v[vi].model&&p.cat==='First Light')));
   render();return el;
 }
 const wsGrid=document.getElementById('wsGrid'),grid=document.getElementById('grid');
@@ -1021,7 +1024,7 @@ const cats=["All",...new Set(core.map(p=>p.cat))];
 const filters=document.getElementById('filters');
 let curCat="All";
 const flGrid=document.getElementById('flGrid');
-function show(cat){curCat=cat;grid.innerHTML='';if(flGrid)flGrid.innerHTML='';core.forEach(p=>(p.cat==='Early Access'&&flGrid?flGrid:grid).appendChild(card(p)));[...filters.children].forEach(b=>{b.textContent=t(b.dataset.cat);b.setAttribute('aria-pressed',b.dataset.cat===cat)})}
+function show(cat){curCat=cat;grid.innerHTML='';if(flGrid)flGrid.innerHTML='';core.forEach(p=>(p.cat==='First Light'&&flGrid?flGrid:grid).appendChild(card(p)));[...filters.children].forEach(b=>{b.textContent=t(b.dataset.cat);b.setAttribute('aria-pressed',b.dataset.cat===cat)})}
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.cat=c;b.textContent=c;b.onclick=()=>show(c);filters.appendChild(b)});
 
 const dlg=document.getElementById('dlg'),stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs');
@@ -1336,6 +1339,7 @@ cartBtn.onclick=()=>openCart();
 function renderBuy(p,vi){
   const box=document.getElementById('dlgBuy');const S=SHOP[p.id];if(!S){box.innerHTML='';return}
   if(!DROP_OPEN){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Ordering closed')}</button><p class="closedmsg">${t('The drop is over. You can order again at the next drop. Info in the')} <a href="${IG_COMMUNITY}" target="_blank" rel="noopener">${t('FULL SEND community on Instagram')}</a>.</p>`;return}
+  if(SOLD.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This limited piece is sold out.')}</p>`;return}
   const v=p.v[vi];const entry=S.e[v.c];
   let size=null,q=1,pilot=false;
   const rec=(()=>{const a=parseFloat(String(ffW.value).replace(',','.')),b=parseFloat(String(ffL.value).replace(',','.'));if(!CHART[p.id]||!(a>=30&&b>=40))return null;const r=matchP(p,a,b);return r&&r.best.s})();
@@ -1419,6 +1423,7 @@ function drawCart(){
       const r=await fetch(SHOP_API+'/shop-checkout',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({items:CART.map(x=>({id:x.id,c:x.c,s:x.s,pilot:x.pilot||''})),lang:L,crew:code,insta:o.insta||'',note:o.note||''})});
       const j=await r.json();
       if(j.ok&&j.url){location.href=j.url;return}
+      if(j.error==='sold_out'){const it=P.find(p=>p.id===j.id);SOLD.add(j.id);CART=CART.filter(x=>x.id!==j.id);try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}drawWs();show(curCat);paintBadge();err.textContent=(it?it.name+': ':'')+t('Sorry, this limited piece just sold out. We removed it from your cart.');pay.disabled=false;pay.innerHTML=lbl;return}
       err.textContent=t(j.error==='closed'?'Orders are closed right now.':'Something went wrong. Please try again or write to support@fullsend-brand.com.');
     }catch(x){err.textContent=t('Something went wrong. Please try again or write to support@fullsend-brand.com.')}
     pay.disabled=false;pay.innerHTML=lbl};
@@ -1482,6 +1487,7 @@ fetch('/shop/catalog.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
     if(/[?&]cart=1/.test(location.search)&&CART.length)openCart()}
   dropTick();
   paintBadge();
+  fetch(SHOP_API+'/shop-stock',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.soldOut||!j.soldOut.length)return;SOLD=new Set(j.soldOut);drawWs();show(curCat)}).catch(()=>{});
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const now=Date.now();if((DROP_OPEN&&now>=DROP_CLOSE)||(!DROP_OPEN&&DROP_START&&now>=DROP_START&&now<DROP_CLOSE))location.reload()});
 
@@ -1491,7 +1497,7 @@ Object.assign(TR,{"Set-in sleeves for a great fit": "Eingesetzte Ärmel für ein
 Object.assign(TR,{"Shirt Freestyler First Light":"Shirt Freestyler First Light","First Light · back print":"First Light · Rückenprint","Fraiche Peche":"Fraiche Peche","Heritage Brown":"Heritage Brown","Aloe":"Aloe"});
 Object.assign(TR,{"Special edition":"Special Edition","Standard collection":"Standard-Kollektion","The pieces that are always in rotation. Tap a product for every angle, the colours and the full spec.":"Die Teile, die immer im Sortiment sind. Tipp auf ein Produkt für alle Ansichten, Farben und Details."});
 Object.assign(TR,{"Early Access · now in the shop":"Early Access · jetzt im Shop","Shop the Boxy Hoodie <span class=\"dash\"></span>":"Zum Boxy Hoodie <span class=\"dash\"></span>","Early Access":"Early Access","First Light · boxy fit · 400 g/m²":"First Light · Boxy Fit · 400 g/m²","Heather Grey":"Heather Grey","Stargazer":"Stargazer","Navy Blue":"Navy Blue","Red Earth":"Red Earth","Hoodie First Light Boxy":"Hoodie First Light Boxy","Hoodie First Light":"Hoodie First Light","First Light · classic fit":"First Light · klassischer Schnitt","Grey":"Grau","Blue Ice":"Blue Ice","Red Brown":"Red Brown","Cap First Light":"Cap First Light","First Light · front print":"First Light · Frontprint","Blue":"Blau","Side":"Seite"});
-Object.assign(TR,{"Limited edition":"Limitierte Edition","Sherpa jackets, vests, the Changer sweater and the Winter Series shirt. Made in a single small batch.":"Sherpa-Jacken, Westen, der Changer Sweater und das Winter-Series-Shirt. Gefertigt in einer einzigen kleinen Serie.","Now available in the shop":"Jetzt im Shop erhältlich","Available now":"Jetzt erhältlich"});
+Object.assign(TR,{"Sold out":"Ausverkauft","Limited to a few pieces":"Limitiert auf wenige Einzelstücke","This limited piece is sold out.":"Dieses limitierte Teil ist ausverkauft.","Sorry, this limited piece just sold out. We removed it from your cart.":"Sorry, dieses limitierte Teil ist gerade ausverkauft. Wir haben es aus deinem Warenkorb entfernt.","Limited edition":"Limitierte Edition","Sherpa jackets, vests, the Changer sweater and the Winter Series shirt. Made in a single small batch.":"Sherpa-Jacken, Westen, der Changer Sweater und das Winter-Series-Shirt. Gefertigt in einer einzigen kleinen Serie.","Now available in the shop":"Jetzt im Shop erhältlich","Available now":"Jetzt erhältlich"});
 Object.assign(TR,{"News · Coming early 2027":"News · Anfang 2027","First Light. <span>A new cut.</span>":"First Light. <span>Ein neuer Schnitt.</span>","The FIRST LIGHT special edition is now available, and with it a brand-new piece: the boxy hoodie. A new print, a new cut and the heaviest fabric we have ever used.":"Die Special Edition FIRST LIGHT ist jetzt verfügbar, und mit ihr ein ganz neues Teil: der Boxy Hoodie. Ein neuer Print, ein neuer Schnitt und der schwerste Stoff, den wir je verwendet haben.","Heather Grey · black print":"Grau meliert · schwarzer Print","French Navy · white print":"French Navy · weisser Print","Be first to know <span class=\"dash\"></span>":"Als Erste:r erfahren <span class=\"dash\"></span>","Weight":"Gewicht","Fit":"Passform","Fabric":"Material","Release":"Release","Boxy · Oversized":"Boxy · Oversized","100% organic cotton":"100 % Bio-Baumwolle","Early 2027":"Anfang 2027","Extremely heavy 400 g/m² fabric":"Extrem schwere Qualität mit 400 g/m² Flächengewicht","Unique dry hand feel for a modern look":"Einzigartige trockene Haptik für einen modernen Look","Double-layer hood with matching drawcord":"Doppellagige Kapuze mit farblich passender Kordel","Classic kangaroo pocket on the front":"Klassische Kängurutasche auf der Vorderseite","Wide rib cuffs and hem":"Breite Rippbündchen an Ärmelabschlüssen und Saum","High-quality make, 100% organic cotton":"Hochwertige Verarbeitung aus 100 % Bio-Baumwolle","Comfortable unisex fit for women and men":"Bequeme Unisex-Passform für Damen und Herren","Boxy hoodie in French Navy with white FULL SEND chest logo, front view in a subway station":"Boxy Hoodie in French Navy mit weissem FULL SEND Brustlogo, Vorderansicht in einer U-Bahn-Station","Boxy hoodie in French Navy with the white FIRST LIGHT back print":"Boxy Hoodie in French Navy mit weissem FIRST LIGHT Rückenprint","Boxy hoodie in heather grey with black FULL SEND chest logo, front view in a concrete stairwell":"Boxy Hoodie in Grau meliert mit schwarzem FULL SEND Brustlogo, Vorderansicht in einem Betontreppenhaus","Boxy hoodie in heather grey with the black FIRST LIGHT back print":"Boxy Hoodie in Grau meliert mit schwarzem FIRST LIGHT Rückenprint"});
 
 /* ---------- ONE NODE TEASER ---------- */

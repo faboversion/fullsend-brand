@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-08",
  "drop": {
-  "name": "First Light Early Access",
+  "name": "FULL SEND Shop",
   "open": "2026-11-28T20:00:00+01:00",
   "close": "2026-11-29T20:00:00+01:00"
  },
@@ -40,7 +40,8 @@
     "navy": "Navy Blue",
     "redearth": "Red Earth"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 20
   },
   "flhood": {
    "name": "Hoodie First Light",
@@ -65,7 +66,8 @@
     "redbrown": "Red Brown",
     "black": "Black"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 20
   },
   "fltrain": {
    "name": "Sweatshirt Trainer First Light",
@@ -89,7 +91,8 @@
     "heather": "Grey",
     "navy": "Navy Blue"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 20
   },
   "flfree": {
    "name": "Shirt Freestyler First Light",
@@ -113,7 +116,8 @@
     "aloe": "Aloe",
     "teal": "Green"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 20
   },
   "flcap": {
    "name": "Cap First Light",
@@ -124,7 +128,8 @@
     "stone": "Grey",
     "sky": "Blue"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 20
   },
   "min": {
    "name": "Shirt Minimal Edition",
@@ -326,7 +331,8 @@
    "colors": {
     "heather": "Heather Grey"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 5
   },
   "sw": {
    "name": "Changer Sweater",
@@ -349,7 +355,8 @@
     "yellow": "Nispero Yellow",
     "burgundy": "Burgundy"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 5
   },
   "vest": {
    "name": "Sherpa Vest",
@@ -370,7 +377,8 @@
     "burgundy": "Burgundy",
     "desert": "Desert"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 5
   },
   "jk": {
    "name": "Sherpa Jacket",
@@ -391,7 +399,8 @@
     "desert": "Desert",
     "burgundy": "Burgundy"
    },
-   "pilot": false
+   "pilot": false,
+   "limit": 5
   }
  },
  "coupons": [
