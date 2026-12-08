@@ -416,6 +416,13 @@
    "perItem": {
     "jk": 22.2222
    }
+  },
+  {
+   "label": "Alessan",
+   "sha256": "2a030d9201aa8cc3ff47042f35bfb5b501da1bdb4d94d8daaa3dd06669d7b4fb",
+   "pct": 10,
+   "perItem": {},
+   "once": true
   }
  ]
 }
