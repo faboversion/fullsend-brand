@@ -1176,24 +1176,24 @@ const Z8=["XXS","XS","S","M","L","XL","XXL","3XL"],Z10=[...Z8,"4XL","5XL"];
 /* product id -> price (CHF), size list, and Google Form entry per colour */
 const SHOP={
  "ws-tee":{chf:45,eur:47,sz:Z8,e:{heather:2032493676}},
- sw:{chf:45,eur:49,sz:Z10,e:{grey:1975951618,yellow:1363984627,burgundy:1804801767}},
- vest:{chf:80,eur:85,sz:Z8,e:{black:1859501408,burgundy:1985383615,desert:224500979}},
- jk:{chf:90,eur:95,sz:Z8,e:{black:499319296,desert:2003877312,burgundy:468527718}},
+ sw:{chf:65,eur:71,sz:Z10,e:{grey:1975951618,yellow:1363984627,burgundy:1804801767}},
+ vest:{chf:95,eur:104,sz:Z8,e:{black:1859501408,burgundy:1985383615,desert:224500979}},
+ jk:{chf:105,eur:115,sz:Z8,e:{black:499319296,desert:2003877312,burgundy:468527718}},
  min:{chf:38,eur:40,sz:Z8,e:{black:844339820,desert:1060568791}},
  free:{chf:38,eur:40,sz:Z8,e:{black:1594818545,desert:429427269}},
- boxy:{chf:85,eur:93,sz:Z8,e:{heather:"boxy-heather",stargazer:"boxy-stargazer",navy:"boxy-navy",redearth:"boxy-redearth"}},
+ boxy:{chf:90,eur:99,sz:Z8,e:{heather:"boxy-heather",stargazer:"boxy-stargazer",navy:"boxy-navy",redearth:"boxy-redearth"}},
  flhood:{chf:70,eur:76,sz:Z10,e:{ash:"flhood-ash",desert:"flhood-desert",blueice:"flhood-blueice",redbrown:"flhood-redbrown",black:"flhood-black"}},
  hood:{chf:60,eur:65,sz:Z10,e:{black:36109641,desert:1431043029}},
  hoodmin:{chf:60,eur:65,sz:Z10,e:{black:1859203494}},
  soft:{chf:105,eur:115,sz:["S","M","L","XL","XXL","3XL","4XL","5XL"],e:{navy:1757097654}},
  trek:{chf:90,eur:99,sz:Z8,e:{desert:2043316279},pilot:"Pilot Name in the Front?"},
  bomber:{chf:99,eur:109,sz:Z8,e:{olive:1230320347}},
- stepp:{chf:85,eur:93,sz:["XS","S","M","L","XL","XXL","3XL","5XL"],e:{black:1625284844,desert:1246976194}},
+ stepp:{chf:99,eur:109,sz:["XS","S","M","L","XL","XXL","3XL","5XL"],e:{black:1625284844,desert:1246976194}},
  fltrain:{chf:65,eur:71,sz:Z10,e:{black:"fltrain-black",green:"fltrain-green",heather:"fltrain-heather",navy:"fltrain-navy"}},
  flfree:{chf:45,eur:49,sz:Z8,e:{peche:"flfree-peche",black:"flfree-black",heritage:"flfree-heritage",blue:"flfree-blue",aloe:"flfree-aloe",teal:"flfree-teal"}},
- flcap:{chf:30,eur:32,sz:null,one:"Yes",e:{stone:"flcap-stone",sky:"flcap-sky"}},
- cap:{chf:30,eur:32,sz:["Navy","Black"],szLabel:"Color",e:{black:327398684}},
- bottle:{chf:30,eur:33,sz:null,one:"Yes",e:{clear:25503703}}
+ flcap:{chf:35,eur:38,sz:null,one:"Yes",e:{stone:"flcap-stone",sky:"flcap-sky"}},
+ cap:{chf:35,eur:38,sz:["Navy","Black"],szLabel:"Color",e:{black:327398684}},
+ bottle:{chf:35,eur:38,sz:null,one:"Yes",e:{clear:25503703}}
 };
 let DROP_OPEN=false; /* set from shop/catalog.json (drop.open / drop.close) */
 const SHOP_API='https://onenode-license.fabian-maissen.workers.dev';
@@ -1318,9 +1318,9 @@ CART.forEach(x=>{x.q=1;if(!x.eur&&SHOP[x.id])x.eur=SHOP[x.id].eur});CART=CART.fi
 const cartN=()=>CART.length,cartT=()=>CART.reduce((a,x)=>a+x.chf,0),cartE=()=>CART.reduce((a,x)=>a+(x.eur||0),0);
 /* ---------- Crew coupon ---------- */
 /* coupons: sha256 of the upper-case code; the license worker checks the same list (shop/catalog.json) */
-const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{min:30,free:30,boxy:15},msg:'Crew discount applied (20 %, shirts 30 %, Boxy Hoodie 15 %)'},
+const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{min:30,free:30,boxy:15,soft:18,trek:16,bomber:16,vest:19},msg:'Crew discount applied'},
  {h:'b4f33dfe5c81417d862726b852ca0bdca09539bf4606cd03c511008bf68e93f0',label:'Bene',pct:15,item:{},msg:'Bene discount applied (15 %)'},
- {h:'a0d8d5f4f0fa380947a1e1c34fba990abd03a7107bdd7182253238663ed2a940',label:'Friends',pct:0,item:{jk:22.2222},msg:'Friends price applied to the Sherpa Jacket'},
+ {h:'a0d8d5f4f0fa380947a1e1c34fba990abd03a7107bdd7182253238663ed2a940',label:'Friends',pct:0,item:{jk:33.3333},msg:'Friends price applied to the Sherpa Jacket'},
  {h:'2a030d9201aa8cc3ff47042f35bfb5b501da1bdb4d94d8daaa3dd06669d7b4fb',label:'Alessan',pct:10,item:{},msg:'Alessan discount applied (10 %, one-time code)'}];
 let CP=null;try{const h=localStorage.getItem('fs-crew');if(localStorage.getItem('fs-crew-code'))CP=COUPONS.find(c=>c.h===h)||null}catch(e){}
 let CREW=!!CP;
@@ -1331,7 +1331,7 @@ const discC=()=>CREW?r2(CART.reduce((a,x)=>a+(x.chf-feeOf(x))*crewPct(x.id)/100,
 const shipC=()=>(CART.length&&r2(cartT()-discC())>=SHIP_FREE)?0:SHIP;
 const totC=()=>r2(cartT()-discC()+shipC()),totE=()=>r2(cartE()-discE()+shipC());
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-Object.assign(TR,{"Coupon code":"Gutscheincode","Apply":"Einlösen","Remove":"Entfernen","Crew discount":"Crew-Rabatt","Crew discount applied (20 %, shirts 30 %, Boxy Hoodie 15 %)":"Crew-Rabatt aktiviert (20 %, Shirts 30 %, Boxy Hoodie 15 %)","Bene discount":"Bene-Rabatt","Bene discount applied (15 %)":"Bene-Rabatt aktiviert (15 %)","This code is not valid.":"Dieser Code ist ungültig."});
+Object.assign(TR,{"Coupon code":"Gutscheincode","Apply":"Einlösen","Remove":"Entfernen","Crew discount":"Crew-Rabatt","Crew discount applied":"Crew-Rabatt angewendet","Bene discount":"Bene-Rabatt","Bene discount applied (15 %)":"Bene-Rabatt aktiviert (15 %)","This code is not valid.":"Dieser Code ist ungültig."});
 const shipLeft=()=>Math.max(0,r2(SHIP_FREE-(cartT()-discC())));
 const fsBar=()=>{if(!CART.length)return'';const l=shipLeft(),p=Math.min(100,Math.round((SHIP_FREE-l)/SHIP_FREE*100));return l>0?`<div class="fsb">${t('Only')} <b>${chf(l)}</b> ${t('more for free shipping')}<div class="tr" aria-hidden="true"><i style="width:${p}%"></i></div></div>`:`<div class="fsb ok">✓ ${t('Free shipping unlocked')}<div class="tr" aria-hidden="true"><i style="width:100%"></i></div></div>`};
 const sumHTML=items=>`${fsBar()}<div class="st">${items?CART.map(x=>`<div class="sr"><span>${esc(x.n)}<small>${esc(t(x.cn))} · ${esc(x.s==='Yes'?t('One size'):t(x.s))}${x.pilot?' · '+esc(x.pilot):''}${x.custom?`<span class="cust-t">${t('Special request')} (+ CHF 5.–): ${esc(x.custom)}</span>`:''}</small></span><b>${chf(x.chf)}<small>${eu(x.eur)}</small></b></div>`).join(''):''}

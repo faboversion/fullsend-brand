@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "drop": {
   "name": "FULL SEND Shop",
   "open": "2026-12-08T17:50:00+01:00",
@@ -16,13 +16,17 @@
   "perItem": {
    "min": 30,
    "free": 30,
-   "boxy": 15
+   "boxy": 15,
+   "soft": 18,
+   "trek": 16,
+   "bomber": 16,
+   "vest": 19
   }
  },
  "products": {
   "boxy": {
    "name": "Hoodie First Light Boxy",
-   "chf": 85,
+   "chf": 90,
    "sizes": [
     "XXS",
     "XS",
@@ -121,7 +125,7 @@
   },
   "flcap": {
    "name": "Cap First Light",
-   "chf": 30,
+   "chf": 35,
    "sizes": null,
    "sizeLabel": "Size",
    "colors": {
@@ -273,7 +277,7 @@
   },
   "stepp": {
    "name": "Stepp Climber",
-   "chf": 85,
+   "chf": 99,
    "sizes": [
     "XS",
     "S",
@@ -293,7 +297,7 @@
   },
   "cap": {
    "name": "Cap",
-   "chf": 30,
+   "chf": 35,
    "sizes": [
     "Navy",
     "Black"
@@ -306,7 +310,7 @@
   },
   "bottle": {
    "name": "Bottle 500 ml",
-   "chf": 30,
+   "chf": 35,
    "sizes": null,
    "sizeLabel": "Size",
    "colors": {
@@ -336,7 +340,7 @@
   },
   "sw": {
    "name": "Changer Sweater",
-   "chf": 45,
+   "chf": 65,
    "sizes": [
     "XXS",
     "XS",
@@ -360,7 +364,7 @@
   },
   "vest": {
    "name": "Sherpa Vest",
-   "chf": 80,
+   "chf": 95,
    "sizes": [
     "XXS",
     "XS",
@@ -382,7 +386,7 @@
   },
   "jk": {
    "name": "Sherpa Jacket",
-   "chf": 90,
+   "chf": 105,
    "sizes": [
     "XXS",
     "XS",
@@ -414,7 +418,7 @@
    "sha256": "a0d8d5f4f0fa380947a1e1c34fba990abd03a7107bdd7182253238663ed2a940",
    "pct": 0,
    "perItem": {
-    "jk": 22.2222
+    "jk": 33.3333
    }
   },
   {
