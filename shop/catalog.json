@@ -407,26 +407,5 @@
    "limit": 5
   }
  },
- "coupons": [
-  {
-   "label": "Bene",
-   "sha256": "b4f33dfe5c81417d862726b852ca0bdca09539bf4606cd03c511008bf68e93f0",
-   "pct": 15
-  },
-  {
-   "label": "Friends",
-   "sha256": "a0d8d5f4f0fa380947a1e1c34fba990abd03a7107bdd7182253238663ed2a940",
-   "pct": 0,
-   "perItem": {
-    "jk": 33.3333
-   }
-  },
-  {
-   "label": "Alessan",
-   "sha256": "2a030d9201aa8cc3ff47042f35bfb5b501da1bdb4d94d8daaa3dd06669d7b4fb",
-   "pct": 10,
-   "perItem": {},
-   "once": true
-  }
- ]
+ "coupons": []
 }

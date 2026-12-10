@@ -1318,10 +1318,7 @@ CART.forEach(x=>{x.q=1;if(!x.eur&&SHOP[x.id])x.eur=SHOP[x.id].eur});CART=CART.fi
 const cartN=()=>CART.length,cartT=()=>CART.reduce((a,x)=>a+x.chf,0),cartE=()=>CART.reduce((a,x)=>a+(x.eur||0),0);
 /* ---------- Crew coupon ---------- */
 /* coupons: sha256 of the upper-case code; the license worker checks the same list (shop/catalog.json) */
-const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{min:30,free:30,boxy:15,soft:18,trek:16,bomber:16,vest:19},msg:'Crew discount applied'},
- {h:'b4f33dfe5c81417d862726b852ca0bdca09539bf4606cd03c511008bf68e93f0',label:'Bene',pct:15,item:{},msg:'Bene discount applied (15 %)'},
- {h:'a0d8d5f4f0fa380947a1e1c34fba990abd03a7107bdd7182253238663ed2a940',label:'Friends',pct:0,item:{jk:33.3333},msg:'Friends price applied to the Sherpa Jacket'},
- {h:'2a030d9201aa8cc3ff47042f35bfb5b501da1bdb4d94d8daaa3dd06669d7b4fb',label:'Alessan',pct:10,item:{},msg:'Alessan discount applied (10 %, one-time code)'}];
+const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{min:30,free:30,boxy:15,soft:18,trek:16,bomber:16,vest:19},msg:'Crew discount applied'}];
 let CP=null;try{const h=localStorage.getItem('fs-crew');if(localStorage.getItem('fs-crew-code'))CP=COUPONS.find(c=>c.h===h)||null}catch(e){}
 let CREW=!!CP;
 const r2=n=>Math.round(n*100)/100;
