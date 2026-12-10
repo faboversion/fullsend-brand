@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>FULL SEND Pilot</title>
+<style>
+:root{--sage:#A5A79B;--cream:#E8D2B5;--burg:#5E0A12;--ink:#2a0408}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--burg);font:16px/1.5 -apple-system,"Segoe UI",Inter,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+header img{height:34px;display:block}
+.lang button{background:none;border:1px solid var(--burg);color:var(--burg);border-radius:20px;padding:4px 10px;font:600 12px ui-monospace,monospace;cursor:pointer;min-height:32px}
+.lang button.on{background:var(--burg);color:var(--cream)}
+.k{font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+h1{font:900 40px/1.05 "Archivo Black",Arial Black,Arial,sans-serif;text-transform:uppercase;margin:6px 0 18px}
+.link{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--burg);color:var(--cream);border-radius:14px;padding:14px 16px}
+.link code{font:600 15px ui-monospace,Menlo,monospace;word-break:break-all;flex:1 1 220px}
+.link button{background:var(--cream);color:var(--burg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.tile{background:#f1e2cc;border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:800 26px/1.1 Arial,sans-serif;margin-top:4px}
+.tile small{display:block;margin-top:2px;font-size:13px}
+h2{font:800 18px Arial,sans-serif;margin:30px 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #cdb593;white-space:nowrap}
+th{font:600 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
+.pending{background:#d9c39f}.ready{background:var(--sage);color:#1f2119}.paid{background:var(--burg);color:var(--cream)}.blocked,.void{background:#e9dccb;color:#6b4a4e}
+.empty{padding:14px 0;color:#7a3a40}
+.note{font-size:14px;margin-top:26px;color:#6b2a30}
+.err{background:#f3e5d3;border-radius:14px;padding:18px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/img/logo-burgundy.png" alt="FULL SEND"><div class="lang"><button type="button" data-l="de">DE</button> <button type="button" data-l="en">EN</button></div></header>
+<div id="app"><p class="k" id="loading">…</p></div>
+</main>
+<script>
+const API='https://onenode-license.fabian-maissen.workers.dev';
+const TX={de:{hi:'Pilot-Bereich',link:'Dein Link',copy:'Kopieren',copied:'Kopiert ✓',clicks:'Klicks',sales:'Verkäufe',pending:'In Prüfung',pendingS:'14 Tage Sperre',ready:'Bereit',readyS:'kommt am 1. des Monats',paid:'Ausbezahlt',paidS:'als Guthaben-Code',hist:'Verkäufe über deinen Link',codes:'Deine Guthaben-Codes',date:'Datum',order:'Bestellung',value:'Warenwert',credit:'Guthaben',status:'Status',code:'Code',amount:'Betrag',until:'Gültig bis',used:'Eingelöst',open:'Offen',none:'Noch nichts. Teil deinen Link!',st:{pending:'In Prüfung',ready:'Bereit',paid:'Ausbezahlt',blocked:'Kein Guthaben',void:'Storniert'},
+ note:p=>`Du bekommst ${p} % vom Warenwert als Guthaben, wenn jemand über deinen Link bestellt. Kein Guthaben gibt es bei Bestellungen mit Rabatt- oder Guthaben-Code und bei Bestellungen an dich selbst. Guthaben ist nicht auszahlbar und gilt nicht für Custom Support und Versand.`,
+ bad:'Dieser Link ist ungültig. Bitte nimm den Link aus deiner E-Mail oder schreib an support@fullsend-brand.com.'},
+en:{hi:'Pilot area',link:'Your link',copy:'Copy',copied:'Copied ✓',clicks:'Clicks',sales:'Sales',pending:'In review',pendingS:'14-day hold',ready:'Ready',readyS:'issued on the 1st',paid:'Paid out',paidS:'as credit code',hist:'Sales through your link',codes:'Your credit codes',date:'Date',order:'Order',value:'Goods value',credit:'Credit',status:'Status',code:'Code',amount:'Amount',until:'Valid until',used:'Used',open:'Open',none:'Nothing yet. Share your link!',st:{pending:'In review',ready:'Ready',paid:'Paid out',blocked:'No credit',void:'Cancelled'},
+ note:p=>`You get ${p}% of the goods value as credit when someone orders through your link. No credit for orders with a discount or credit code, or for orders to yourself. Credit can't be paid out and doesn't cover custom support or shipping.`,
+ bad:'This link is not valid. Please use the link from your e-mail or write to support@fullsend-brand.com.'}};
+let L=(navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';try{L=localStorage.getItem('fs-lang')||L}catch(e){}
+let D=null,ERR=false;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chf=c=>'CHF '+(c/100).toFixed(2);
+const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString(L==='de'?'de-CH':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+function draw(){
+  const T=TX[L],app=document.getElementById('app');
+  document.documentElement.lang=L;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  if(ERR){app.innerHTML=`<p class="err">${T.bad}</p>`;return}
+  if(!D){return}
+  const nSales=D.sales.filter(s=>s.status!=='blocked'&&s.status!=='void').length;
+  app.innerHTML=`<div class="k">${T.hi}</div><h1>${esc(D.name)}</h1>
+  <div class="k" style="margin-bottom:6px">${T.link}</div>
+  <div class="link"><code>${esc(D.link)}</code><button type="button" id="cp">${T.copy}</button></div>
+  <div class="grid">
+   <div class="tile"><span class="k">${T.clicks}</span><b>${D.clicks}</b></div>
+   <div class="tile"><span class="k">${T.sales}</span><b>${nSales}</b></div>
+   <div class="tile"><span class="k">${T.pending}</span><b>${chf(D.pending)}</b><small>${T.pendingS}</small></div>
+   <div class="tile"><span class="k">${T.ready}</span><b>${chf(D.ready)}</b><small>${T.readyS}</small></div>
+   <div class="tile"><span class="k">${T.paid}</span><b>${chf(D.paid)}</b><small>${T.paidS}</small></div>
+  </div>
+  <h2>${T.codes}</h2>
+  ${D.codes.length?`<div class="tw"><table><tr><th>${T.code}</th><th style="text-align:right">${T.amount}</th><th>${T.until}</th><th>${T.status}</th></tr>${D.codes.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td class="n">${chf(c.cents)}</td><td>${fd(c.expires)}</td><td><span class="badge ${c.used?'void':'ready'}">${c.used?T.used:T.open}</span></td></tr>`).join('')}</table></div>`:`<p class="empty">–</p>`}
+  <h2>${T.hist}</h2>
+  ${D.sales.length?`<div class="tw"><table><tr><th>${T.date}</th><th>${T.order}</th><th style="text-align:right">${T.value}</th><th style="text-align:right">${T.credit}</th><th>${T.status}</th></tr>${D.sales.map(s=>`<tr><td>${fd(s.date)}</td><td>${esc(s.nr||'')}</td><td class="n">${chf(s.base)}</td><td class="n">${s.credit?chf(s.credit):'–'}</td><td><span class="badge ${s.status}">${T.st[s.status]||s.status}</span>${s.releaseOn?` <small>→ ${fd(s.releaseOn)}</small>`:''}</td></tr>`).join('')}</table></div>`:`<p class="empty">${T.none}</p>`}
+  <p class="note">${T.note(D.pct)}</p>`;
+  const b=document.getElementById('cp');b.onclick=async()=>{try{await navigator.clipboard.writeText(D.link);b.textContent=T.copied;setTimeout(()=>b.textContent=T.copy,1800)}catch(e){}};
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('fs-lang',L)}catch(e){};draw()});
+(async()=>{const tok=(location.hash||'').slice(1).trim().toUpperCase();
+  if(!/^[0-9A-Z]{20}$/.test(tok)){ERR=true;draw();return}
+  try{const r=await fetch(API+'/ref/me',{headers:{'x-pilot-token':tok}});const j=await r.json();if(!j.ok){ERR=true}else D=j}catch(e){ERR=true}
+  draw()})();
+draw();
+</script>
+</body>
+</html>

@@ -41,7 +41,7 @@ p{color:var(--muted);margin:0 0 14px}
 (function(){
   var L=new URLSearchParams(location.search).get('lang')||((navigator.language||'').slice(0,2)==='de'?'de':'en');
   if(L!=='de')L='en';document.documentElement.lang=L;
-  try{localStorage.removeItem('fs-cart');localStorage.removeItem('fs-co')}catch(e){}
+  try{localStorage.removeItem('fs-cart');localStorage.removeItem('fs-co');localStorage.removeItem('fs-credit')}catch(e){}
   var id=new URLSearchParams(location.search).get('session_id');if(!id)return;
   var chf=function(c){return 'CHF '+(c/100).toFixed(2)};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
