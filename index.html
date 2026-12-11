@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div class="fog" aria-hidden="true"></div>
+<!doctype html><html class="hp"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div class="fog" aria-hidden="true"></div>
 <title>FULL SEND</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +28,12 @@
   --logo:url(img/logo-black.png);
   color-scheme:light;
 }
+/* HOME POINT season: temporary dark theme (remove class "hp" on <html> to go back) */
+html.hp{
+  --sage:#1a1c21;--cream:#F2ECE2;--wine:#F2ECE2;--wine-d:#F2ECE2;--wine-x:#0d0e11;
+  --bg:#0d0e11;--surface:#16181d;--line:rgba(242,236,226,.14);--fg:#F2ECE2;--muted:#a9a49b;
+  --desert:#F2ECE2;--burgundy:#E1251B;--burgundy-fg:#fff;--card:#ece8e1;--card-fg:#15161a;
+  --logo:url(img/logo-white.png);color-scheme:dark}
 /* grading floor keeps its original dark look */
 html.g-view{
   --bg:#0f0e0d;--surface:#191715;--line:#2c2925;--fg:#efe9df;--muted:#a39a8d;--desert:#cdb593;--burgundy:#7d2a2e;--burgundy-fg:#f3dcd8;
@@ -679,6 +685,23 @@ dialog[open]~.droppill{display:none}
 .hp-media img:nth-child(2){margin-top:48px}
 @media (max-width:860px){.hp{padding:64px 0}.hp-in{grid-template-columns:1fr;gap:36px}.hp-media img:nth-child(2){margin-top:28px}}
 @media (prefers-reduced-motion:reduce){.fog,.fog::after,.hp .hp-fog{animation:none}}
+
+/* HOME POINT dark theme: component overrides */
+html.hp:not(.g-view) .btn.solid,html.hp:not(.g-view) .hx .btn.solid,html.hp:not(.g-view) .community .btn.solid,html.hp:not(.g-view) .closed .btn.solid{background:#F2ECE2;border-color:#F2ECE2;color:#0d0e11}
+html.hp:not(.g-view) .btn:hover,html.hp:not(.g-view) .btn.solid:hover,html.hp:not(.g-view) .hx .btn:hover,html.hp:not(.g-view) .hx .btn.solid:hover,html.hp:not(.g-view) .community .btn:hover,html.hp:not(.g-view) .closed .btn.solid:hover{background:#E1251B;border-color:#E1251B;color:#fff}
+html.hp:not(.g-view) footer{background:#08090b;border-color:var(--line);color:#F2ECE2}
+html.hp .notice,html.hp .droppill{background:#E1251B!important;color:#fff!important}
+html.hp .closed{background:#16181d;color:#F2ECE2;border-color:var(--line)}
+html.hp .community{background:#08090b;color:#F2ECE2}
+html.hp .plate{background:var(--card)}
+html.hp .hx h1 span{color:#a9a49b}
+html.hp .hx .feeds::after{background:linear-gradient(180deg,rgba(13,14,17,.35) 0%,rgba(13,14,17,0) 22%,rgba(13,14,17,0) 42%,rgba(13,14,17,.8) 74%,rgba(13,14,17,.96) 100%)}
+html.hp .hp{background:transparent}
+html.hp .hp .hp-facts div{background:rgba(13,14,17,.85)}
+/* fog sits behind the content, never over product images */
+html.hp .fog{z-index:0;mix-blend-mode:normal;opacity:.2}
+html.hp body>main,html.hp body>footer,html.hp body>.notice{position:relative;z-index:1}
+html:not(.hp) .fog{display:none}
 </style>
 
 <div id="dropPill" class="droppill" hidden aria-live="off"></div>
@@ -1002,7 +1025,7 @@ const P=[
  {id:"hpnav",cat:"Home Point",tag:"Limited",name:"Softshell Navigator HOME POINT",sub:"Home Point · softshell jacket",feat:["Your own GPS coordinates printed down the left sleeve, or without, same price","Softshell jacket with stand-up collar and full-length zip","Recycled 3-layer softshell fabric with membrane and soft inner lining","Windproof and water-repellent","Zipped side pockets","Adjustable sleeve cuffs with hook-and-loop fastening"],v:[
   {c:"black",n:"Black",img:["hpnav-black-front","hpnav-black-back","hpnav-black-side"]},
   {c:"navy",n:"French Navy",img:["hpnav-navy-front","hpnav-navy-back","hpnav-navy-side"]}],ed:[]},
- {id:"hpdisc",cat:"Home Point",tag:"Limited",name:"Softshell Discoverer HOME POINT",sub:"Home Point · softshell jacket with hood",feat:["Your own GPS coordinates printed down the left sleeve, or without, same price","Softshell jacket with hood and reflective zippers","Recycled 3-layer fabric with TPU membrane and inner fleece lining","Windproof, water-repellent (10,000 mm) and breathable","Adjustable sleeve cuffs with hook-and-loop fastening","Stretch panels for freedom of movement","Fluorine-free Bionic DWR Eco finish"],v:[
+ {id:"hpdisc",cat:"Home Point",tag:"Limited",name:"Softshell Discoverer HOME POINT",sub:"Home Point · softshell jacket with hood",feat:["Softshell jacket with hood and reflective zippers","Recycled 3-layer fabric with TPU membrane and inner fleece lining","Windproof, water-repellent (10,000 mm) and breathable","Adjustable sleeve cuffs with hook-and-loop fastening","Stretch panels for freedom of movement","Fluorine-free Bionic DWR Eco finish"],v:[
   {c:"anthracite",n:"Anthracite",img:["hpdisc-anthracite-front","hpdisc-anthracite-back"]},
   {c:"black",n:"Black",img:["hpdisc-black-front","hpdisc-black-back"]}],ed:[]},
  {id:"hptee",cat:"Home Point",tag:"Limited",name:"Shirt Freestyler HOME POINT",sub:"Home Point · front and back print",feat:T.tee,v:[
@@ -1257,7 +1280,7 @@ const SHOP={
  boxy:{chf:90,eur:99,sz:Z8,e:{heather:"boxy-heather",stargazer:"boxy-stargazer",navy:"boxy-navy",redearth:"boxy-redearth"}},
  hpcruiser:{chf:89,eur:98,sz:Z10,coord:true,e:{stone:"hp-stone",black:"hp-black",greenbay:"hp-greenbay",heritage:"hp-heritage"}},
  hpnav:{chf:139,eur:152,sz:["S","M","L","XL","XXL","3XL","4XL","5XL"],coord:true,e:{black:"hpnav-black",navy:"hpnav-navy"}},
- hpdisc:{chf:129,eur:142,sz:["S","M","L","XL","XXL","3XL","4XL","5XL"],coord:true,e:{anthracite:"hpdisc-anthracite",black:"hpdisc-black"}},
+ hpdisc:{chf:129,eur:142,sz:["S","M","L","XL","XXL","3XL","4XL","5XL"],e:{anthracite:"hpdisc-anthracite",black:"hpdisc-black"}},
  hptee:{chf:45,eur:49,sz:Z8,e:{anthracite:"hptee-anthracite",burgundy:"hptee-burgundy",stargazer:"hptee-stargazer",stone:"hptee-stone",peche:"hptee-peche",cream:"hptee-cream"}},
  hpcap:{chf:35,eur:38,sz:null,one:"Yes",e:{desert:"hpcap-desert",black:"hpcap-black",grey:"hpcap-grey",sky:"hpcap-sky"}},
  flhood:{chf:70,eur:76,sz:Z10,e:{ash:"flhood-ash",desert:"flhood-desert",blueice:"flhood-blueice",redbrown:"flhood-redbrown",black:"flhood-black"}},

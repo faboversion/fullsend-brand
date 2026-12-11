@@ -508,7 +508,7 @@
           "anthracite": "Anthracite",
           "black": "Black"
         },
-        "pilot": true,
+        "pilot": false,
         "limit": 27,
         "opens": "2026-12-28T00:00:00+01:00",
         "opensText": {
