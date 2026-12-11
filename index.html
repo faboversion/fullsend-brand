@@ -1442,6 +1442,13 @@ const credC=()=>(CREDIT&&!CREW)?r2(Math.min(CREDIT.cents/100,CART.reduce((a,x)=>
 const shipC=()=>(CART.length&&r2(cartT()-discC())>=SHIP_FREE)?0:SHIP;
 const totC=()=>r2(cartT()-discC()-credC()+shipC()),totE=()=>r2(cartE()-discE()-credE()+shipC());
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+/* Crew link: fullsend-brand.com/?crew=CODE stores the crew code on this device. Crew sees the shop always open,
+   upcoming editions included; the license worker checks the same code before it lets a closed or upcoming order through. */
+(function(){try{const m=location.search.match(/[?&]crew=([^&#]+)/i);if(!m)return;const v=decodeURIComponent(m[1]).trim().toUpperCase();
+  const clean=()=>{const u=new URL(location.href);u.searchParams.delete('crew');history.replaceState(null,'',u.pathname+u.search+u.hash)};
+  sha(v).then(h=>{clean();const cp=COUPONS.find(c=>c.h===h);if(!cp)return;let had='';try{had=localStorage.getItem('fs-crew-code')||''}catch(e){}
+    try{localStorage.setItem('fs-crew',h);localStorage.setItem('fs-crew-code',v);localStorage.removeItem('fs-credit')}catch(e){}
+    if(had!==v)location.reload()}).catch(clean)}catch(e){}})();
 Object.assign(TR,{"Coupon code":"Gutscheincode","Apply":"Einlösen","Remove":"Entfernen","Crew discount":"Crew-Rabatt","Crew discount applied":"Crew-Rabatt angewendet","Bene discount":"Bene-Rabatt","Bene discount applied (15 %)":"Bene-Rabatt aktiviert (15 %)","This code is not valid.":"Dieser Code ist ungültig.","Credit":"Guthaben","Credit applied":"Guthaben angewendet","This code has already been used.":"Dieser Code wurde schon eingelöst.","This code has expired.":"Dieser Code ist abgelaufen.","Credit cannot be combined with another code.":"Guthaben kann nicht mit einem anderen Code kombiniert werden.","This credit code is no longer valid. We removed it.":"Dieser Guthaben-Code ist nicht mehr gültig. Wir haben ihn entfernt."});
 const shipLeft=()=>Math.max(0,r2(SHIP_FREE-(cartT()-discC())));
 const fsBar=()=>{if(!CART.length)return'';const l=shipLeft(),p=Math.min(100,Math.round((SHIP_FREE-l)/SHIP_FREE*100));return l>0?`<div class="fsb">${t('Only')} <b>${chf(l)}</b> ${t('more for free shipping')}<div class="tr" aria-hidden="true"><i style="width:${p}%"></i></div></div>`:`<div class="fsb ok">✓ ${t('Free shipping unlocked')}<div class="tr" aria-hidden="true"><i style="width:100%"></i></div></div>`};
@@ -1552,7 +1559,7 @@ function drawCart(){
        msg.textContent=t(j.error==='used'?'This code has already been used.':j.error==='expired'?'This code has expired.':'This code is not valid.');return}catch(e){}}
      msg.textContent=t('This code is not valid.')};
    if(cb)cb.onclick=apply;if(ci)ci.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply()}};
-   if(rm)rm.onclick=e=>{e.preventDefault();CREW=false;CP=null;CREDIT=null;try{localStorage.removeItem('fs-crew');localStorage.removeItem('fs-crew-code');localStorage.removeItem('fs-credit')}catch(_){};drawCart()}}
+   if(rm)rm.onclick=e=>{e.preventDefault();CREW=false;CP=null;CREDIT=null;try{localStorage.removeItem('fs-crew');localStorage.removeItem('fs-crew-code');localStorage.removeItem('fs-credit')}catch(_){};location.reload()}}
   cartBody.querySelector('#coBack').onclick=()=>{view='cart';drawCart()};
   const pay=cartBody.querySelector('#coPay'),err=cartBody.querySelector('#coErr');
   f.onsubmit=async e=>{e.preventDefault();if(pay.disabled)return;
@@ -1599,11 +1606,13 @@ function orderUrl(o){
 }
 cartBtn.hidden=true;
 Object.assign(TR,{'Drop open · Orders are open now · Shipping flat CHF 10':'Drop offen · Jetzt bestellen · Versand pauschal CHF 10'});
+Object.assign(TR,{'Crew access · every piece is open for you':'Crew-Zugang · alles ist für dich offen'});
 Object.assign(TR,{'Drop open · closes in':'Drop offen · schliesst in','Drop opens in':'Drop öffnet in','Closes in':'Schliesst in','Opens in':'Öffnet in','Shipping flat CHF 15':'Versand pauschal CHF 15','Shop open · made to order · free shipping from CHF 150':'Shop offen · auf Bestellung gefertigt · gratis Versand ab CHF 150','Free shipping from CHF 150':'Gratis Versand ab CHF 150','Free from CHF 150':'Gratis ab CHF 150','Free':'Gratis'});
 let DROP_CLOSE=0,DROP_START=0;
 const cdFmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h>=48?Math.floor(h/24)+'d '+p(h%24):p(h))+':'+p(m)+':'+p(x)};
 function dropTick(){
   const now=Date.now(),n=document.querySelector('.notice'),pill=document.getElementById('dropPill');
+  if(DROP_OPEN&&CREW){if(n)n.innerHTML=`<span>${t('Crew access · every piece is open for you')}</span>`;if(pill)pill.hidden=true;return}
   if(DROP_OPEN){
     const left=DROP_CLOSE-now;
     if(left<=0){location.reload();return}
@@ -1619,11 +1628,12 @@ function dropTick(){
   setTimeout(dropTick,1000-(Date.now()%1000)+20);
 }
 fetch('/shop/catalog.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
-  UPC=new Set(Object.keys((c.upcoming&&c.upcoming.products)||{}));Object.entries((c.upcoming&&c.upcoming.products)||{}).forEach(([id,x])=>{if(x.opensText)UPCT[id]=x.opensText});if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
+  UPC=CREW?new Set():new Set(Object.keys((c.upcoming&&c.upcoming.products)||{}));Object.entries((c.upcoming&&c.upcoming.products)||{}).forEach(([id,x])=>{if(x.opensText)UPCT[id]=x.opensText});if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
   const d=c.drop||{},now=Date.now();
   DROP_START=d.open?Date.parse(d.open):0;DROP_CLOSE=d.close?Date.parse(d.close):0;
   DROP_OPEN=!!(d.open&&d.close&&now>=DROP_START&&now<DROP_CLOSE);
 }).catch(()=>{DROP_OPEN=false}).then(()=>{
+  if(CREW){UPC=new Set();DROP_OPEN=true;DROP_CLOSE=Math.max(DROP_CLOSE,Date.now()+400*864e5)}
   if(!DROP_OPEN){CART=[];try{localStorage.removeItem('fs-cart')}catch(e){}}
   else{cartBtn.hidden=false;const dr=document.getElementById('drop');if(dr)dr.hidden=true;const nb=document.querySelector('.hero a.btn[href="#drop"]');if(nb)nb.remove();try{setLang(L)}catch(e){}
     if(/[?&]cart=1/.test(location.search)&&CART.length)openCart()}
