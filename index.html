@@ -709,11 +709,10 @@ section.hp .hp-in{z-index:2;grid-template-columns:minmax(0,560px) 1fr}
 section.hp .hp-copy{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 html.hp section.hp .hp-facts div{background:rgba(13,14,17,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 @media (max-width:860px){
- section.hp{min-height:0;display:block;padding-top:min(92vw,520px)}
- section.hp .hp-hero{height:auto;aspect-ratio:1/1.05;bottom:auto;object-position:58% 20%;
-  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%),radial-gradient(ellipse 80% 90% at 58% 40%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,#000 55%,transparent 100%),radial-gradient(ellipse 80% 90% at 58% 40%,#000 55%,transparent 100%);mask-composite:intersect}
- section.hp .hp-in{grid-template-columns:1fr;margin-top:-40px}
+ section.hp{min-height:0;display:block;padding-top:340px}
+ section.hp .hp-hero{inset:0;height:100%;object-fit:cover;object-position:57% 0;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,rgba(0,0,0,.5) 44%,rgba(0,0,0,.4) 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 30%,rgba(0,0,0,.5) 44%,rgba(0,0,0,.4) 82%,transparent 100%)}
+ section.hp .hp-in{grid-template-columns:1fr}
 }
 /* fog sits behind the content, never over product images */
 html.hp .fog{z-index:0;mix-blend-mode:normal;opacity:.2}
