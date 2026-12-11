@@ -21,7 +21,8 @@
       "trek": 16,
       "bomber": 16,
       "vest": 19,
-      "hpcruiser": 15
+      "hpcruiser": 15,
+      "hpnav": 15
     }
   },
   "products": {
@@ -461,6 +462,32 @@
         },
         "sizes": null,
         "sizeLabel": "Size"
+      },
+      "hpnav": {
+        "name": "Softshell Navigator HOME POINT",
+        "chf": 139,
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "black": "Black",
+          "navy": "French Navy"
+        },
+        "pilot": true,
+        "limit": 27,
+        "opens": "2026-12-28T00:00:00+01:00",
+        "opensText": {
+          "en": "Available from 28 December",
+          "de": "Bestellbar ab 28. Dezember"
+        }
       }
     }
   }
