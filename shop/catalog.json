@@ -515,6 +515,36 @@
           "en": "Available from 28 December",
           "de": "Bestellbar ab 28. Dezember"
         }
+      },
+      "hptee": {
+        "name": "Shirt Freestyler HOME POINT",
+        "chf": 45,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "anthracite": "Anthracite",
+          "burgundy": "Burgundy",
+          "stargazer": "Stargazer",
+          "stone": "Stone",
+          "peche": "Fraiche Peche",
+          "cream": "Cream Heather"
+        },
+        "pilot": false,
+        "limit": 27,
+        "opens": "2026-12-28T00:00:00+01:00",
+        "opensText": {
+          "en": "Available from 28 December",
+          "de": "Bestellbar ab 28. Dezember"
+        }
       }
     }
   }
