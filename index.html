@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div class="fog" aria-hidden="true"></div>
 <title>FULL SEND</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,6 +655,30 @@ dialog[open]~.droppill{display:none}
 #grid .prod .plate img.bgfill{object-fit:cover;filter:blur(28px);transform:scale(1.25);padding:0;mix-blend-mode:normal;opacity:1}
 #grid .prod .plate img.photo:not(.hero){object-fit:contain}
 .prod .plate img.hero{object-fit:cover;object-position:50% 50%;padding:0;mix-blend-mode:normal}
+
+/* ---------- HOME POINT: site-wide fog + highlight ---------- */
+.fog{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.16;mix-blend-mode:screen;background:url(img/fog.webp) 0 0/1100px 1100px repeat;animation:fogA 160s linear infinite}
+.fog::after{content:"";position:absolute;inset:0;background:url(img/fog.webp) 300px 200px/1700px 1700px repeat;opacity:.8;animation:fogB 240s linear infinite}
+@keyframes fogA{to{background-position:1100px 160px}}
+@keyframes fogB{to{background-position:-1400px 120px}}
+.hp{position:relative;overflow:hidden;background:#0d0e11;color:#F2ECE2;padding:96px 0}
+.hp .hp-fog{position:absolute;inset:-10%;pointer-events:none;background:url(img/fog.webp) 0 0/900px 900px repeat;opacity:.38;animation:fogA 90s linear infinite}
+.hp .hp-fog.b{background-size:1500px 1500px;opacity:.28;animation:fogB 140s linear infinite}
+.hp-in{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hp-copy .badge{display:inline-block;border:1px solid rgba(242,236,226,.5);color:#F2ECE2;padding:6px 10px;font:500 11px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase}
+.hp-copy .eb{display:block;margin-top:26px;font:500 12px/1.4 var(--mono,monospace);letter-spacing:.22em;opacity:.7;text-transform:uppercase}
+.hp-logo{display:block;width:min(420px,80%);height:auto;margin:22px 0 26px}
+.hp-copy .lede{color:rgba(242,236,226,.86);max-width:46ch}
+.hp-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,236,226,.18);border:1px solid rgba(242,236,226,.18);margin:28px 0}
+.hp-facts div{background:#0d0e11;padding:14px 16px}
+.hp-facts dt{font:500 10px/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.hp-facts dd{margin:0;font-weight:600;font-size:15px}
+.hp .btn.light{background:#F2ECE2;color:#0d0e11;border-color:#F2ECE2}
+.hp-media{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp-media img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.hp-media img:nth-child(2){margin-top:48px}
+@media (max-width:860px){.hp{padding:64px 0}.hp-in{grid-template-columns:1fr;gap:36px}.hp-media img:nth-child(2){margin-top:28px}}
+@media (prefers-reduced-motion:reduce){.fog,.fog::after,.hp .hp-fog{animation:none}}
 </style>
 
 <div id="dropPill" class="droppill" hidden aria-live="off"></div>
@@ -663,6 +687,7 @@ dialog[open]~.droppill{display:none}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="FULL SEND home" data-ta="aria-label"></a>
     <ul>
+      <li><a href="#homepoint">Home Point</a></li>
       <li><a href="#news">News</a></li>
       <li class="keep"><a href="#grading" data-i>Grading</a></li>
       <li class="keep"><a href="#collection" data-i>Collection</a></li>
@@ -704,6 +729,29 @@ dialog[open]~.droppill{display:none}
             <a class="btn solid" href="#collection" data-i>The Collection <span class="dash"></span></a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp" id="homepoint" aria-labelledby="hpTitle">
+    <div class="hp-fog" aria-hidden="true"></div><div class="hp-fog b" aria-hidden="true"></div>
+    <div class="wrap hp-in">
+      <div class="hp-copy">
+        <span class="badge" data-i>Available from 28 December</span>
+        <span class="eb" data-i>Long range special edition · 2027</span>
+        <h2 id="hpTitle" style="margin:0"><img class="hp-logo" src="img/hp-logo.webp" alt="HOME POINT" width="900" height="613"></h2>
+        <p class="lede" data-i>For the long-range pilots. The Cruiser hoodie with the HOME POINT back print and the GPS coordinates of a real home point running down the sleeve. Made in a small, limited run.</p>
+        <dl class="hp-facts">
+          <div><dt data-i>Piece</dt><dd data-i>Cruiser Hoodie</dd></div>
+          <div><dt data-i>Edition</dt><dd data-i>Limited · 27 pieces</dd></div>
+          <div><dt data-i>Colours</dt><dd data-i>Stone, Black, Green Bay, Heritage Brown</dd></div>
+          <div><dt data-i>Sleeve</dt><dd data-i>GPS coordinates, optional</dd></div>
+        </dl>
+        <a class="btn light" href="#hpGrid" id="hpCta" data-i>See the hoodie <span class="dash"></span></a>
+      </div>
+      <div class="hp-media">
+        <img src="img/m-hp-b.webp" alt="Pilot in a black balaclava on a rock ledge above a misty Alpine valley, wearing the black HOME POINT hoodie" loading="lazy">
+        <img src="img/m-hp-f.webp" alt="Pilot in a black balaclava wearing the black HOME POINT hoodie with the small chest logo" loading="lazy">
       </div>
     </div>
   </section>
@@ -764,7 +812,9 @@ dialog[open]~.droppill{display:none}
           <div><dt data-i>Organic &amp; recycled</dt><dd data-i>Organic cotton and recycled materials</dd></div>
         </dl>
       </div>
-      <div class="grp grp-first"><span class="eyebrow" data-i>Special edition</span><h2 class="disp" data-i>First Light</h2></div>
+      <div class="grp grp-first"><span class="eyebrow" data-i>Long range special edition</span><h2 class="disp" data-i>Home Point</h2></div>
+      <div class="grid" id="hpGrid"></div>
+      <div class="grp"><span class="eyebrow" data-i>Special edition</span><h2 class="disp" data-i>First Light</h2></div>
       <div class="grid" id="flGrid"></div>
       <div class="grp"><span class="eyebrow" data-i>Limited edition</span><h2 class="disp" data-i>Winter Series 01</h2><p class="lede" data-i>Sherpa jackets, vests, the Changer sweater and the Winter Series shirt. Made in a single small batch.</p></div>
       <div class="grid" id="wsGrid"></div>
@@ -938,12 +988,17 @@ const T={
  train:["Set-in sleeves for a great fit", "1x1 rib at collar, cuffs and hem", "Herringbone inner neck tape for extra stability", "Self-fabric half-moon at the back neck", "Single topstitch at the neckline for a clean finish", "Double topstitch at armholes and hems", "Comfortable unisex fit for women and men"],
  stepp:["100% recycled nylon","Fluorine-free, water-repellent DWR finish against light rain","Lightweight 38 GSM fabric, a warm mid-layer for layering","Medium fit with shaped side panels","Stand-up collar and zipped side welt pockets","Elastic binding at armholes and hem"]
 };
-const C={peche:"#c6a997",heritage:"#8c5142",blue:"#3e638c",aloe:"#9da9a1",teal:"#324446",green:"#335545",stone:"#8b857f",sky:"#8e9aae",ash:"#dedcdd",blueice:"#d6e2e4",redbrown:"#48323a",stargazer:"#374e5a",redearth:"#7e3237",black:"#1c1c1c",navy:"#1f2a44",burgundy:"#6e2228",grey:"#3a3a3a",yellow:"#d9a94a",heather:"#b9b9b9",olive:"#59614a",clear:"#e8e8e8"};
+const C={greenbay:"#5f7a72",peche:"#c6a997",heritage:"#8c5142",blue:"#3e638c",aloe:"#9da9a1",teal:"#324446",green:"#335545",stone:"#8b857f",sky:"#8e9aae",ash:"#dedcdd",blueice:"#d6e2e4",redbrown:"#48323a",stargazer:"#374e5a",redearth:"#7e3237",black:"#1c1c1c",navy:"#1f2a44",burgundy:"#6e2228",grey:"#3a3a3a",yellow:"#d9a94a",heather:"#b9b9b9",olive:"#59614a",clear:"#e8e8e8"};
 const P=[
  {id:"ws-tee",ws:1,cat:"Shirts",name:"Shirt Winter Series 01",sub:"Heather grey · Winter Series back print",feat:T.tee,v:[{c:"heather",n:"Heather Grey",img:["ws-tee-front","ws-tee-back"],model:[["m-tee-f","f"],["m-tee-b","b"]]}],ed:["ed-wstee"]},
  {id:"sw",ws:1,cat:"Sweaters",name:"Changer Sweater",sub:"Winter Series 01",feat:T.sweat,v:[{c:"grey",n:"Dark Grey",img:["sw-grey-front","sw-grey-back"],model:[["m-swgrey-f1","f"],["m-swgrey-af","f"],["m-swgrey-ab","b"],["m-swgrey-cf","f"],["m-swgrey-cb","b"]]},{c:"yellow",n:"Nispero Yellow",img:["sw-yellow-front","sw-yellow-back"],model:[["m-swyellow-f","f"],["m-swyellow-b","b"]]},{c:"burgundy",n:"Burgundy",img:["sw-burgundy-front","sw-burgundy-back"],model:[["m-swburg-f","f"],["m-swburg-b","b"]]}],ed:["ed-sweaters"]},
  {id:"vest",ws:1,cat:"Jackets",name:"Sherpa Vest",sub:"Winter Series 01",feat:["Sleeveless Sherpa jacket",...T.sherpa],v:[{c:"black",n:"Black",img:["vest-black-front","vest-black-back"],model:[["m-vestblack-f","f"],["m-vestblack-b","b"]]},{c:"burgundy",n:"Burgundy",img:["vest-burgundy-front","vest-burgundy-back"],model:[["m-vestburg-f","f"],["m-vestburg-b","b"]]},{c:"desert",n:"Desert",img:["vest-desert-front","vest-desert-back"],model:[["m-vestdesert-f","f"],["m-vestdesert-b","b"]]}],ed:["ed-wsvest"]},
  {id:"jk",ws:1,cat:"Jackets",name:"Sherpa Jacket",sub:"Winter Series 01",feat:T.sherpa,v:[{c:"black",n:"Black",img:["jk-black-front","jk-black-back"],model:[["m-jkblack-f3","f"],["m-jkblack-sf","f"],["m-jkblack-sb","b"],["m-jkblack-f1","f"],["m-jkblack-b2","b"]]},{c:"desert",n:"Desert",img:["jk-desert-front","jk-desert-back"],model:[["m-jkdesert-f","f"]]},{c:"burgundy",n:"Burgundy",img:["jk-burgundy-front","jk-burgundy-back"],model:[["jk-burgundy-model-front","f"],["jk-burgundy-model-back","b"]]}],ed:["ed-sherpa"]},
+ {id:"hpcruiser",cat:"Home Point",tag:"Limited",name:"Hoodie Cruiser HOME POINT",sub:"Home Point · long range special edition",feat:["GPS coordinates printed down the left sleeve, or without, same price",...T.hood],mc:"black",models:[["m-hp-b","b"],["m-hp-f","f"]],v:[
+  {c:"stone",n:"Stone",img:["hp-stone-front","hp-stone-back","hp-stone-side"]},
+  {c:"black",n:"Black",img:["hp-black-front","hp-black-back","hp-black-side"]},
+  {c:"greenbay",n:"Green Bay",img:["hp-greenbay-front","hp-greenbay-back","hp-greenbay-side"]},
+  {c:"heritage",n:"Heritage Brown",img:["hp-heritage-front","hp-heritage-back","hp-heritage-side"]}],ed:[]},
  {id:"boxy",cat:"First Light",tag:"Limited",name:"Hoodie First Light Boxy",sub:"First Light · boxy fit · 400 g/m²",feat:T.boxy,v:[
   {c:"heather",n:"Heather Grey",img:["boxy-grey-front","boxy-grey-back"],model:[["fl-grey-front","f"],["fl-grey-back","b"]]},
   {c:"stargazer",n:"Stargazer",img:["boxy-stargazer-front","boxy-stargazer-back"],model:[["m-boxy-stargazer-f","f"],["m-boxy-stargazer-b","b"]]},
@@ -988,11 +1043,11 @@ const t=s=>L==='de'&&Object.prototype.hasOwnProperty.call(TR,s)?TR[s]:s;
 const nViews=n=>n+' '+(L==='de'?(n>1?'Ansichten':'Ansicht'):(n>1?'views':'view'));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-let SOLD=new Set();let UPC=new Set(['boxy','flhood','fltrain','flfree','flcap']);const LIMITED=p=>!!(p.ws||p.cat==='First Light');
+let SOLD=new Set();let UPC=new Set(['boxy','flhood','fltrain','flfree','flcap','hpcruiser']);let UPCT={hpcruiser:{en:'Available from 28 December',de:'Bestellbar ab 28. Dezember'}};const upLbl=id=>{const x=UPCT[id];return x?(L==='de'?x.de:x.en):t('Available from 1 February 2027')};const LIMITED=p=>!!(p.ws||p.cat==='First Light'||p.cat==='Home Point');
 function card(p){
   const el=document.createElement('article');el.className='prod';
   el.innerHTML=`<button class="plate" aria-label="${L==='de'?esc(p.name)+' ansehen':'View '+esc(p.name)}"></button>
-   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">CHF ${SHOP[p.id].chf}.–</div>`:""}${UPC.has(p.id)?`<div class="lim">${t('Available from 1 February 2027')}</div>`:LIMITED(p)?(SOLD.has(p.id)?`<div class="lim">${t('Sold out')}</div>`:`<div class="lim">${t('Limited to a few pieces')}</div>`):""}</div><div class="sw"></div></div>`;
+   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">CHF ${SHOP[p.id].chf}.–</div>`:""}${UPC.has(p.id)?`<div class="lim">${esc(upLbl(p.id))}</div>`:LIMITED(p)?(SOLD.has(p.id)?`<div class="lim">${t('Sold out')}</div>`:`<div class="lim">${t('Limited to a few pieces')}</div>`):""}</div><div class="sw"></div></div>`;
   const plate=el.querySelector('.plate'),sw=el.querySelector('.sw'),sub=el.querySelector('.sub');
   let vi=Math.max(0,p.mc?p.v.findIndex(v=>v.c===p.mc):0),picked=false;
   const render=()=>{
@@ -1027,8 +1082,8 @@ const core=P.filter(p=>!p.ws);
 const cats=["All",...new Set(core.map(p=>p.cat))];
 const filters=document.getElementById('filters');
 let curCat="All";
-const flGrid=document.getElementById('flGrid');
-function show(cat){curCat=cat;grid.innerHTML='';if(flGrid)flGrid.innerHTML='';core.forEach(p=>(p.cat==='First Light'&&flGrid?flGrid:grid).appendChild(card(p)));[...filters.children].forEach(b=>{b.textContent=t(b.dataset.cat);b.setAttribute('aria-pressed',b.dataset.cat===cat)})}
+const flGrid=document.getElementById('flGrid'),hpGrid=document.getElementById('hpGrid');
+function show(cat){curCat=cat;grid.innerHTML='';if(flGrid)flGrid.innerHTML='';if(hpGrid)hpGrid.innerHTML='';core.forEach(p=>(p.cat==='Home Point'&&hpGrid?hpGrid:p.cat==='First Light'&&flGrid?flGrid:grid).appendChild(card(p)));[...filters.children].forEach(b=>{b.textContent=t(b.dataset.cat);b.setAttribute('aria-pressed',b.dataset.cat===cat)})}
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.cat=c;b.textContent=c;b.onclick=()=>show(c);filters.appendChild(b)});
 
 const dlg=document.getElementById('dlg'),stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs');
@@ -1182,6 +1237,7 @@ const SHOP={
  min:{chf:38,eur:40,sz:Z8,e:{black:844339820,desert:1060568791}},
  free:{chf:38,eur:40,sz:Z8,e:{black:1594818545,desert:429427269}},
  boxy:{chf:90,eur:99,sz:Z8,e:{heather:"boxy-heather",stargazer:"boxy-stargazer",navy:"boxy-navy",redearth:"boxy-redearth"}},
+ hpcruiser:{chf:89,eur:98,sz:Z10,coord:true,e:{stone:"hp-stone",black:"hp-black",greenbay:"hp-greenbay",heritage:"hp-heritage"}},
  flhood:{chf:70,eur:76,sz:Z10,e:{ash:"flhood-ash",desert:"flhood-desert",blueice:"flhood-blueice",redbrown:"flhood-redbrown",black:"flhood-black"}},
  hood:{chf:60,eur:65,sz:Z10,e:{black:36109641,desert:1431043029}},
  hoodmin:{chf:60,eur:65,sz:Z10,e:{black:1859203494}},
@@ -1297,7 +1353,7 @@ function buildD(){const O=lastOrder,o=O.o,n=money,pi=PAYINFO[O.pay];
  const D={lab:{title:t('Order confirmation'),customer:t('Customer'),order:t('Order'),nr:t('Order number'),date:t('Date'),pay:t('Payment'),items:t('Items'),ship:t('Shipping (flat rate)'),total:t('Total'),note:t('Special requests')},
   nr:O.nr,date:O.date,payName:t(O.pay),
   cust:[`${o.pre} ${o.name}`,o.street,`${o.zip} ${o.city}`,o.country,o.email,o.phone,'Instagram: '+o.insta].map(x=>String(x||'').trim()),
-  items:O.items.map(x=>({name:x.n,sub:[t(x.cn),x.s==='Yes'?t('One size'):t(x.s),x.pilot?t('Pilot name')+': '+x.pilot:''].filter(Boolean).join(' · '),c:n(x.chf),e:String(x.eur)})),
+  items:O.items.map(x=>({name:x.n,sub:[t(x.cn),x.s==='Yes'?t('One size'):t(x.s),x.pilot?(x.id==='hpcruiser'?t(x.pilot):t('Pilot name')+': '+x.pilot):''].filter(Boolean).join(' · '),c:n(x.chf),e:String(x.eur)})),
   ship:{c:n(shipC()),e:String(shipC())},disc:O.crew?{l:t('Crew discount'),c:'-'+n(O.dC),e:'-'+(Number.isInteger(O.dE)?O.dE:O.dE.toFixed(2))}:null,tot:{c:n(O.totC),e:Number.isInteger(O.totE)?String(O.totE):O.totE.toFixed(2)},
   payRows:pi?pi.rows.map(([l,v])=>[t(l),t(v)]):[],payOther:t("Write us a DM on Instagram and we'll sort out the payment with you."),
   note:String(o.note||'').trim(),notice:t('Please keep this confirmation. You will not receive an order confirmation by email.'),contact:t('Questions? Write to @fullsend.brand on Instagram.'),
@@ -1352,13 +1408,14 @@ cartBtn.onclick=()=>openCart();
 function renderBuy(p,vi){
   const box=document.getElementById('dlgBuy');const S=SHOP[p.id];if(!S){box.innerHTML='';return}
   if(!DROP_OPEN){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Ordering closed')}</button><p class="closedmsg">${t('The drop is over. You can order again at the next drop. Info in the')} <a href="${IG_COMMUNITY}" target="_blank" rel="noopener">${t('FULL SEND community on Instagram')}</a>.</p>`;return}
-  if(UPC.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Available from 1 February 2027')}</button><p class="closedmsg">${t('The FIRST LIGHT special edition can be ordered from 1 February 2027.')}</p>`;return}
+  if(UPC.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${esc(upLbl(p.id))}</button><p class="closedmsg">${p.cat==='Home Point'?t('The HOME POINT special edition can be ordered from 28 December. Limited to 27 pieces.'):t('The FIRST LIGHT special edition can be ordered from 1 February 2027.')}</p>`;return}
   if(SOLD.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This limited piece is sold out.')}</p>`;return}
   const v=p.v[vi];const entry=S.e[v.c];
   let size=null,q=1,pilot=false;
   const rec=(()=>{const a=parseFloat(String(ffW.value).replace(',','.')),b=parseFloat(String(ffL.value).replace(',','.'));if(!CHART[p.id]||!(a>=30&&b>=40))return null;const r=matchP(p,a,b);return r&&r.best.s})();
   box.innerHTML=`<div class="bp">${chf(S.chf)}<small>${t('Made to order · delivery in about 2–3 weeks')}</small></div>
    ${S.sz?`<div class="lbl">${t(S.szLabel||'Size')}${rec?` · ${t('Fit finder says')} <b style="color:var(--desert)">${rec}</b>`:''}</div><div class="sizes"></div>`:`<div class="lbl">${t('One size')}</div>`}
+   ${S.coord?`<label class="opt"><input type="checkbox" class="nc"> ${t('Without coordinates on the sleeve (same price)')}</label>`:''}
    ${S.pilot?`<label class="opt"><input type="checkbox" class="pc"> ${t('Pilot name on the front')}</label><input class="fin pn" placeholder="${t('Pilot name')}" hidden maxlength="30">`:''}
    <div class="cust"><label class="opt"><input type="checkbox" class="cc"> ${t('Customize it: special request')} <b class="cfee">+ CHF 5.–</b></label><div class="cw" hidden><textarea class="fin cx" maxlength="300" placeholder="${t('e.g. pilot name on the sleeve, a different colour, a print on the back…')}"></textarea></div><p class="hint">${t('Flat CHF 5.– extra, whether it is a pilot name, another colour or your own idea. Tell us what you have in mind: we get in touch after your order and go through the details with you.')}</p></div>
    <div class="row2"><button type="button" class="btn add">${t('Add to cart')}</button></div><p class="msg" aria-live="polite"></p>`;
@@ -1372,7 +1429,7 @@ function renderBuy(p,vi){
   cc.onchange=()=>{cw.hidden=!cc.checked;if(cc.checked){cbox.setAttribute('data-on','');cx.focus()}else cbox.removeAttribute('data-on')};
   add.onclick=()=>{
     if(!size){msg.textContent=t('Choose a size');return}
-    const pname=pilot?pn.value.trim():'';
+    const ncb=box.querySelector('.nc');const pname=ncb&&ncb.checked?'Without coordinates':(pilot?pn.value.trim():'');
     const custom=cc.checked?cx.value.trim().replace(/\s+/g,' ').slice(0,300):'';
     if(cc.checked&&!custom){msg.textContent=t('Describe your special request in a few words');cx.focus();return}
     const key=[p.id,v.c,size,pname].join('|');
@@ -1391,7 +1448,7 @@ let view='cart',lastPrefill='',lastPay='',lastTot='',lastOrder=null;
 function openCart(){if(!DROP_OPEN)return;view='cart';drawCart();if(!cart.open)cart.showModal()}
 document.getElementById('cartClose').onclick=()=>cart.close();
 cart.addEventListener('click',e=>{if(e.target===cart)cart.close()});
-const lineTxt=x=>`1× ${x.n} · ${x.cn} · ${x.s==='Yes'?'One size':x.s}${x.pilot?` · Pilot name: "${x.pilot}"`:''} · ${x.chf} CHF / ${x.eur} EUR`;
+const lineTxt=x=>`1× ${x.n} · ${x.cn} · ${x.s==='Yes'?'One size':x.s}${x.pilot?(x.id==='hpcruiser'?` · ${x.pilot}`:` · Pilot name: "${x.pilot}"`):''} · ${x.chf} CHF / ${x.eur} EUR`;
 function drawCart(){
   document.getElementById('cartTitle').textContent=t({done:'Order sent',prefill:'Almost done',co:'Checkout'}[view]||'Your cart');
   if(view==='done'){const bk=!!PAYINFO[lastPay];cartBody.innerHTML=`<div class="done"><h3>✓ ${t('Order sent')}</h3><p>${bk?t('Thanks! Your pre-order has been sent. Please send the total using the details below.'):t("Thanks! Your pre-order has been sent. We'll get in touch about payment via Instagram or email.")}</p>${bk?`<p>${t('Total')}: <b style="color:var(--fg)">${lastTot}</b></p>${payBox(lastPay)}`:''}${lastOrder&&WEBAPP?`<p>${t('Your order confirmation with the PDF opened in a new window.')}</p>`:''}${false&&lastOrder&&!WEBAPP?`<div class="ship"><strong>${t('Order confirmation')} · ${lastOrder.nr}</strong>${t('You will not receive an order confirmation by email. Please download your confirmation as a PDF and keep it.')}</div><a class="btn solid" id="pdfDl" href="#" style="justify-content:center">${t('Download confirmation (PDF)')} <span class="dash"></span></a>`:''}${WEBAPP?'':`<p>${t('A Google confirmation tab opened. You can simply close it.')}</p>`}<button class="btn" type="button" id="cs">${t('Continue shopping')}</button></div>`;cartBody.querySelector('#cs').onclick=()=>cart.close();wireCopy(cartBody);
@@ -1505,7 +1562,7 @@ function dropTick(){
   setTimeout(dropTick,1000-(Date.now()%1000)+20);
 }
 fetch('/shop/catalog.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
-  UPC=new Set(Object.keys((c.upcoming&&c.upcoming.products)||{}));if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
+  UPC=new Set(Object.keys((c.upcoming&&c.upcoming.products)||{}));Object.entries((c.upcoming&&c.upcoming.products)||{}).forEach(([id,x])=>{if(x.opensText)UPCT[id]=x.opensText});if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
   const d=c.drop||{},now=Date.now();
   DROP_START=d.open?Date.parse(d.open):0;DROP_CLOSE=d.close?Date.parse(d.close):0;
   DROP_OPEN=!!(d.open&&d.close&&now>=DROP_START&&now<DROP_CLOSE);
@@ -1526,6 +1583,8 @@ Object.assign(TR,{"Shirt Freestyler First Light":"Shirt Freestyler First Light",
 Object.assign(TR,{"Special edition":"Special Edition","Standard collection":"Standard-Kollektion","The pieces that are always in rotation. Tap a product for every angle, the colours and the full spec.":"Die Teile, die immer im Sortiment sind. Tipp auf ein Produkt für alle Ansichten, Farben und Details."});
 Object.assign(TR,{"Early Access · now in the shop":"Early Access · jetzt im Shop","Shop the Boxy Hoodie <span class=\"dash\"></span>":"Zum Boxy Hoodie <span class=\"dash\"></span>","Early Access":"Early Access","First Light · boxy fit · 400 g/m²":"First Light · Boxy Fit · 400 g/m²","Heather Grey":"Heather Grey","Stargazer":"Stargazer","Navy Blue":"Navy Blue","Red Earth":"Red Earth","Hoodie First Light Boxy":"Hoodie First Light Boxy","Hoodie First Light":"Hoodie First Light","First Light · classic fit":"First Light · klassischer Schnitt","Grey":"Grau","Blue Ice":"Blue Ice","Red Brown":"Red Brown","Cap First Light":"Cap First Light","First Light · front print":"First Light · Frontprint","Blue":"Blau","Side":"Seite"});
 Object.assign(TR,{"This code has already been used. Please remove it to continue.":"Dieser Code wurde bereits eingelöst. Bitte entferne ihn, um fortzufahren.","Alessan discount applied (10 %, one-time code)":"Alessan-Rabatt aktiviert (10 %, einmalig gültig)","Alessan discount":"Alessan-Rabatt","Friends price applied to the Sherpa Jacket":"Freundschaftspreis für die Sherpa Jacket aktiviert","Friends discount":"Freundschaftsrabatt","Customize it: special request":"Customizen: Sonderwunsch","e.g. pilot name on the sleeve, a different colour, a print on the back…":"z. B. Pilotenname am Ärmel, eine andere Farbe, ein Print auf dem Rücken…","Flat CHF 5.– extra, whether it is a pilot name, another colour or your own idea. Tell us what you have in mind: we get in touch after your order and go through the details with you.":"Pauschal CHF 5.– extra, egal ob Pilotenname, andere Farbe oder deine eigene Idee. Schreib uns, was du dir vorstellst: Wir melden uns nach deiner Bestellung bei dir und besprechen die Details.","Describe your special request in a few words":"Beschreib deinen Sonderwunsch kurz in ein paar Worten","Special request":"Sonderwunsch","Only":"Nur noch","more for free shipping":"bis zum Gratis-Versand","Free shipping unlocked":"Gratis-Versand freigeschaltet","Sold out":"Ausverkauft","Limited to a few pieces":"Limitiert auf wenige Einzelstücke","This limited piece is sold out.":"Dieses limitierte Teil ist ausverkauft.","Sorry, this limited piece just sold out. We removed it from your cart.":"Sorry, dieses limitierte Teil ist gerade ausverkauft. Wir haben es aus deinem Warenkorb entfernt.","Limited edition":"Limitierte Edition","Sherpa jackets, vests, the Changer sweater and the Winter Series shirt. Made in a single small batch.":"Sherpa-Jacken, Westen, der Changer Sweater und das Winter-Series-Shirt. Gefertigt in einer einzigen kleinen Serie.","Now available in the shop":"Jetzt im Shop erhältlich","Available now":"Jetzt erhältlich"});
+document.getElementById('hpCta').onclick=e=>{const p=P.find(x=>x.id==='hpcruiser');if(p&&typeof openDlg==='function'){e.preventDefault();openDlg(p,1,true)}};
+Object.assign(TR,{"Available from 28 December":"Bestellbar ab 28. Dezember","Long range special edition · 2027":"Long Range Special Edition · 2027","For the long-range pilots. The Cruiser hoodie with the HOME POINT back print and the GPS coordinates of a real home point running down the sleeve. Made in a small, limited run.":"Für die Long-Range-Piloten. Der Cruiser Hoodie mit dem HOME-POINT-Rückenprint und den GPS-Koordinaten eines echten Home Points auf dem Ärmel. In einer kleinen, limitierten Auflage gefertigt.","Piece":"Teil","Edition":"Edition","Limited · 27 pieces":"Limitiert · 27 Stück","Colours":"Farben","Stone, Black, Green Bay, Heritage Brown":"Stone, Schwarz, Green Bay, Heritage Brown","Sleeve":"Ärmel","GPS coordinates, optional":"GPS-Koordinaten, optional","See the hoodie <span class=\"dash\"></span>":"Hoodie ansehen <span class=\"dash\"></span>","Long range special edition":"Long Range Special Edition","The HOME POINT special edition can be ordered from 28 December. Limited to 27 pieces.":"Die Special Edition HOME POINT kann ab dem 28. Dezember bestellt werden. Limitiert auf 27 Stück.","Without coordinates on the sleeve (same price)":"Ohne Koordinaten auf dem Ärmel (gleicher Preis)","Without coordinates":"Ohne Koordinaten","GPS coordinates printed down the left sleeve, or without, same price":"GPS-Koordinaten auf dem linken Ärmel, oder ohne, zum gleichen Preis","Home Point · long range special edition":"Home Point · Long Range Special Edition","Cruiser Hoodie":"Cruiser Hoodie"});
 Object.assign(TR,{"Available from 1 February 2027":"Verfügbar ab 1. Februar 2027","The FIRST LIGHT special edition can be ordered from 1 February 2027.":"Die Special Edition FIRST LIGHT kann ab dem 1. Februar 2027 bestellt werden.","The FIRST LIGHT special edition will be available from 1 February 2027, and with it a brand-new piece: the boxy hoodie. A new print, a new cut and the heaviest fabric we have ever used.":"Die Special Edition FIRST LIGHT ist ab dem 1. Februar 2027 verfügbar, und mit ihr ein ganz neues Teil: der Boxy Hoodie. Ein neuer Print, ein neuer Schnitt und der schwerste Stoff, den wir je verwendet haben.","See the Boxy Hoodie <span class=\"dash\"></span>":"Boxy Hoodie ansehen <span class=\"dash\"></span>","1 February 2027":"1. Februar 2027"});
 Object.assign(TR,{"News · Coming early 2027":"News · Anfang 2027","First Light. <span>A new cut.</span>":"First Light. <span>Ein neuer Schnitt.</span>","The FIRST LIGHT special edition is now available, and with it a brand-new piece: the boxy hoodie. A new print, a new cut and the heaviest fabric we have ever used.":"Die Special Edition FIRST LIGHT ist jetzt verfügbar, und mit ihr ein ganz neues Teil: der Boxy Hoodie. Ein neuer Print, ein neuer Schnitt und der schwerste Stoff, den wir je verwendet haben.","Heather Grey · black print":"Grau meliert · schwarzer Print","French Navy · white print":"French Navy · weisser Print","Be first to know <span class=\"dash\"></span>":"Als Erste:r erfahren <span class=\"dash\"></span>","Weight":"Gewicht","Fit":"Passform","Fabric":"Material","Release":"Release","Boxy · Oversized":"Boxy · Oversized","100% organic cotton":"100 % Bio-Baumwolle","Early 2027":"Anfang 2027","Extremely heavy 400 g/m² fabric":"Extrem schwere Qualität mit 400 g/m² Flächengewicht","Unique dry hand feel for a modern look":"Einzigartige trockene Haptik für einen modernen Look","Double-layer hood with matching drawcord":"Doppellagige Kapuze mit farblich passender Kordel","Classic kangaroo pocket on the front":"Klassische Kängurutasche auf der Vorderseite","Wide rib cuffs and hem":"Breite Rippbündchen an Ärmelabschlüssen und Saum","High-quality make, 100% organic cotton":"Hochwertige Verarbeitung aus 100 % Bio-Baumwolle","Comfortable unisex fit for women and men":"Bequeme Unisex-Passform für Damen und Herren","Boxy hoodie in French Navy with white FULL SEND chest logo, front view in a subway station":"Boxy Hoodie in French Navy mit weissem FULL SEND Brustlogo, Vorderansicht in einer U-Bahn-Station","Boxy hoodie in French Navy with the white FIRST LIGHT back print":"Boxy Hoodie in French Navy mit weissem FIRST LIGHT Rückenprint","Boxy hoodie in heather grey with black FULL SEND chest logo, front view in a concrete stairwell":"Boxy Hoodie in Grau meliert mit schwarzem FULL SEND Brustlogo, Vorderansicht in einem Betontreppenhaus","Boxy hoodie in heather grey with the black FIRST LIGHT back print":"Boxy Hoodie in Grau meliert mit schwarzem FIRST LIGHT Rückenprint"});
 

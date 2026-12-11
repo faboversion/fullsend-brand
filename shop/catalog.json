@@ -20,7 +20,8 @@
       "soft": 18,
       "trek": 16,
       "bomber": 16,
-      "vest": 19
+      "vest": 19,
+      "hpcruiser": 15
     }
   },
   "products": {
@@ -411,6 +412,36 @@
         },
         "pilot": false,
         "limit": 20
+      },
+      "hpcruiser": {
+        "name": "Hoodie Cruiser HOME POINT",
+        "chf": 89,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "stone": "Stone",
+          "black": "Black",
+          "greenbay": "Green Bay",
+          "heritage": "Heritage Brown"
+        },
+        "pilot": true,
+        "limit": 27,
+        "opens": "2026-12-28T00:00:00+01:00",
+        "opensText": {
+          "en": "Available from 28 December",
+          "de": "Bestellbar ab 28. Dezember"
+        }
       }
     }
   }
