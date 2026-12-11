@@ -1,411 +1,417 @@
 {
- "updated": "2026-12-10",
- "drop": {
-  "name": "FULL SEND Shop",
-  "open": "2026-12-08T17:50:00+01:00",
-  "close": "2099-12-31T23:00:00Z"
- },
- "currency": "chf",
- "shipping": {
-  "chf": 15,
-  "freeFrom": 150
- },
- "crew": {
-  "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
-  "pct": 20,
-  "perItem": {
-   "min": 30,
-   "free": 30,
-   "boxy": 15,
-   "soft": 18,
-   "trek": 16,
-   "bomber": 16,
-   "vest": 19
+  "updated": "2026-12-11",
+  "drop": {
+    "name": "FULL SEND Shop",
+    "open": "2026-12-08T17:50:00+01:00",
+    "close": "2099-12-31T23:00:00Z"
+  },
+  "currency": "chf",
+  "shipping": {
+    "chf": 15,
+    "freeFrom": 150
+  },
+  "crew": {
+    "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
+    "pct": 20,
+    "perItem": {
+      "min": 30,
+      "free": 30,
+      "boxy": 15,
+      "soft": 18,
+      "trek": 16,
+      "bomber": 16,
+      "vest": 19
+    }
+  },
+  "products": {
+    "min": {
+      "name": "Shirt Minimal Edition",
+      "chf": 38,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "desert": "Desert"
+      },
+      "pilot": false
+    },
+    "free": {
+      "name": "Shirt Freestyler",
+      "chf": 38,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "desert": "Desert"
+      },
+      "pilot": false
+    },
+    "hood": {
+      "name": "Hoodie",
+      "chf": 60,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "desert": "Desert"
+      },
+      "pilot": false
+    },
+    "hoodmin": {
+      "name": "Hoodie Minimal",
+      "chf": 60,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black"
+      },
+      "pilot": false
+    },
+    "soft": {
+      "name": "Softshell Discoverer",
+      "chf": 105,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "navy": "Navy Blue"
+      },
+      "pilot": false
+    },
+    "trek": {
+      "name": "Fleece Trekker",
+      "chf": 90,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "desert": "Desert"
+      },
+      "pilot": true
+    },
+    "bomber": {
+      "name": "Bomber 16 Again",
+      "chf": 99,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "olive": "Olive"
+      },
+      "pilot": false
+    },
+    "stepp": {
+      "name": "Stepp Climber",
+      "chf": 99,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "5XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "desert": "Desert"
+      },
+      "pilot": false
+    },
+    "cap": {
+      "name": "Cap",
+      "chf": 35,
+      "sizes": [
+        "Navy",
+        "Black"
+      ],
+      "sizeLabel": "Color",
+      "colors": {
+        "black": "Navy / Black"
+      },
+      "pilot": false
+    },
+    "bottle": {
+      "name": "Bottle 500 ml",
+      "chf": 35,
+      "sizes": null,
+      "sizeLabel": "Size",
+      "colors": {
+        "clear": "Clear / Black"
+      },
+      "pilot": false
+    },
+    "ws-tee": {
+      "name": "Shirt Winter Series 01",
+      "chf": 45,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "heather": "Heather Grey"
+      },
+      "pilot": false,
+      "limit": 5
+    },
+    "sw": {
+      "name": "Changer Sweater",
+      "chf": 65,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "grey": "Dark Grey",
+        "yellow": "Nispero Yellow",
+        "burgundy": "Burgundy"
+      },
+      "pilot": false,
+      "limit": 5
+    },
+    "vest": {
+      "name": "Sherpa Vest",
+      "chf": 95,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "burgundy": "Burgundy",
+        "desert": "Desert"
+      },
+      "pilot": false,
+      "limit": 5
+    },
+    "jk": {
+      "name": "Sherpa Jacket",
+      "chf": 105,
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "sizeLabel": "Size",
+      "colors": {
+        "black": "Black",
+        "desert": "Desert",
+        "burgundy": "Burgundy"
+      },
+      "pilot": false,
+      "limit": 5
+    }
+  },
+  "coupons": [],
+  "upcoming": {
+    "opens": "2027-02-01T00:00:00+01:00",
+    "label": "1 February 2027",
+    "products": {
+      "boxy": {
+        "name": "Hoodie First Light Boxy",
+        "chf": 90,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "heather": "Heather Grey",
+          "stargazer": "Stargazer",
+          "navy": "Navy Blue",
+          "redearth": "Red Earth"
+        },
+        "pilot": false,
+        "limit": 20
+      },
+      "flhood": {
+        "name": "Hoodie First Light",
+        "chf": 70,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "ash": "Grey",
+          "desert": "Desert",
+          "blueice": "Blue Ice",
+          "redbrown": "Red Brown",
+          "black": "Black"
+        },
+        "pilot": false,
+        "limit": 20
+      },
+      "fltrain": {
+        "name": "Sweatshirt Trainer First Light",
+        "chf": 65,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "black": "Black",
+          "green": "Green",
+          "heather": "Grey",
+          "navy": "Navy Blue"
+        },
+        "pilot": false,
+        "limit": 20
+      },
+      "flfree": {
+        "name": "Shirt Freestyler First Light",
+        "chf": 45,
+        "sizes": [
+          "XXS",
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "peche": "Fraiche Peche",
+          "black": "Black",
+          "heritage": "Heritage Brown",
+          "blue": "Blue",
+          "aloe": "Aloe",
+          "teal": "Green"
+        },
+        "pilot": false,
+        "limit": 20
+      },
+      "flcap": {
+        "name": "Cap First Light",
+        "chf": 35,
+        "sizes": null,
+        "sizeLabel": "Size",
+        "colors": {
+          "stone": "Grey",
+          "sky": "Blue"
+        },
+        "pilot": false,
+        "limit": 20
+      }
+    }
   }
- },
- "products": {
-  "boxy": {
-   "name": "Hoodie First Light Boxy",
-   "chf": 90,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "heather": "Heather Grey",
-    "stargazer": "Stargazer",
-    "navy": "Navy Blue",
-    "redearth": "Red Earth"
-   },
-   "pilot": false,
-   "limit": 20
-  },
-  "flhood": {
-   "name": "Hoodie First Light",
-   "chf": 70,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "ash": "Grey",
-    "desert": "Desert",
-    "blueice": "Blue Ice",
-    "redbrown": "Red Brown",
-    "black": "Black"
-   },
-   "pilot": false,
-   "limit": 20
-  },
-  "fltrain": {
-   "name": "Sweatshirt Trainer First Light",
-   "chf": 65,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "green": "Green",
-    "heather": "Grey",
-    "navy": "Navy Blue"
-   },
-   "pilot": false,
-   "limit": 20
-  },
-  "flfree": {
-   "name": "Shirt Freestyler First Light",
-   "chf": 45,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "peche": "Fraiche Peche",
-    "black": "Black",
-    "heritage": "Heritage Brown",
-    "blue": "Blue",
-    "aloe": "Aloe",
-    "teal": "Green"
-   },
-   "pilot": false,
-   "limit": 20
-  },
-  "flcap": {
-   "name": "Cap First Light",
-   "chf": 35,
-   "sizes": null,
-   "sizeLabel": "Size",
-   "colors": {
-    "stone": "Grey",
-    "sky": "Blue"
-   },
-   "pilot": false,
-   "limit": 20
-  },
-  "min": {
-   "name": "Shirt Minimal Edition",
-   "chf": 38,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "desert": "Desert"
-   },
-   "pilot": false
-  },
-  "free": {
-   "name": "Shirt Freestyler",
-   "chf": 38,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "desert": "Desert"
-   },
-   "pilot": false
-  },
-  "hood": {
-   "name": "Hoodie",
-   "chf": 60,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "desert": "Desert"
-   },
-   "pilot": false
-  },
-  "hoodmin": {
-   "name": "Hoodie Minimal",
-   "chf": 60,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black"
-   },
-   "pilot": false
-  },
-  "soft": {
-   "name": "Softshell Discoverer",
-   "chf": 105,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "navy": "Navy Blue"
-   },
-   "pilot": false
-  },
-  "trek": {
-   "name": "Fleece Trekker",
-   "chf": 90,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "desert": "Desert"
-   },
-   "pilot": true
-  },
-  "bomber": {
-   "name": "Bomber 16 Again",
-   "chf": 99,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "olive": "Olive"
-   },
-   "pilot": false
-  },
-  "stepp": {
-   "name": "Stepp Climber",
-   "chf": 99,
-   "sizes": [
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "desert": "Desert"
-   },
-   "pilot": false
-  },
-  "cap": {
-   "name": "Cap",
-   "chf": 35,
-   "sizes": [
-    "Navy",
-    "Black"
-   ],
-   "sizeLabel": "Color",
-   "colors": {
-    "black": "Navy / Black"
-   },
-   "pilot": false
-  },
-  "bottle": {
-   "name": "Bottle 500 ml",
-   "chf": 35,
-   "sizes": null,
-   "sizeLabel": "Size",
-   "colors": {
-    "clear": "Clear / Black"
-   },
-   "pilot": false
-  },
-  "ws-tee": {
-   "name": "Shirt Winter Series 01",
-   "chf": 45,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "heather": "Heather Grey"
-   },
-   "pilot": false,
-   "limit": 5
-  },
-  "sw": {
-   "name": "Changer Sweater",
-   "chf": 65,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "grey": "Dark Grey",
-    "yellow": "Nispero Yellow",
-    "burgundy": "Burgundy"
-   },
-   "pilot": false,
-   "limit": 5
-  },
-  "vest": {
-   "name": "Sherpa Vest",
-   "chf": 95,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "burgundy": "Burgundy",
-    "desert": "Desert"
-   },
-   "pilot": false,
-   "limit": 5
-  },
-  "jk": {
-   "name": "Sherpa Jacket",
-   "chf": 105,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "desert": "Desert",
-    "burgundy": "Burgundy"
-   },
-   "pilot": false,
-   "limit": 5
-  }
- },
- "coupons": []
 }
