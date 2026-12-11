@@ -22,7 +22,8 @@
       "bomber": 16,
       "vest": 19,
       "hpcruiser": 15,
-      "hpnav": 15
+      "hpnav": 15,
+      "hpdisc": 15
     }
   },
   "products": {
@@ -480,6 +481,32 @@
         "colors": {
           "black": "Black",
           "navy": "French Navy"
+        },
+        "pilot": true,
+        "limit": 27,
+        "opens": "2026-12-28T00:00:00+01:00",
+        "opensText": {
+          "en": "Available from 28 December",
+          "de": "Bestellbar ab 28. Dezember"
+        }
+      },
+      "hpdisc": {
+        "name": "Softshell Discoverer HOME POINT",
+        "chf": 129,
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "sizeLabel": "Size",
+        "colors": {
+          "anthracite": "Anthracite",
+          "black": "Black"
         },
         "pilot": true,
         "limit": 27,
