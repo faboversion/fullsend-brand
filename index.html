@@ -698,6 +698,23 @@ html.hp .hx h1 span{color:#a9a49b}
 html.hp .hx .feeds::after{background:linear-gradient(180deg,rgba(13,14,17,.35) 0%,rgba(13,14,17,0) 22%,rgba(13,14,17,0) 42%,rgba(13,14,17,.8) 74%,rgba(13,14,17,.96) 100%)}
 html.hp .hp{background:transparent}
 html.hp .hp .hp-facts div{background:rgba(13,14,17,.85)}
+
+/* HOME POINT hero figure: full-width, behind the copy, fading into the fog */
+section.hp{min-height:min(100vh,940px);display:flex;align-items:center}
+section.hp>.wrap{width:100%}
+section.hp .hp-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 62% 78% at 64% 42%,#000 46%,rgba(0,0,0,.6) 66%,transparent 92%);mask-image:radial-gradient(ellipse 62% 78% at 64% 42%,#000 46%,rgba(0,0,0,.6) 66%,transparent 92%)}
+section.hp .hp-fog{z-index:1;opacity:.22}section.hp .hp-fog.b{opacity:.16}
+section.hp .hp-in{z-index:2;grid-template-columns:minmax(0,560px) 1fr}
+section.hp .hp-copy{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+html.hp section.hp .hp-facts div{background:rgba(13,14,17,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (max-width:860px){
+ section.hp{min-height:0;display:block;padding-top:min(92vw,520px)}
+ section.hp .hp-hero{height:auto;aspect-ratio:1/1.05;bottom:auto;object-position:58% 20%;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%),radial-gradient(ellipse 80% 90% at 58% 40%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 55%,transparent 100%),radial-gradient(ellipse 80% 90% at 58% 40%,#000 55%,transparent 100%);mask-composite:intersect}
+ section.hp .hp-in{grid-template-columns:1fr;margin-top:-40px}
+}
 /* fog sits behind the content, never over product images */
 html.hp .fog{z-index:0;mix-blend-mode:normal;opacity:.2}
 html.hp body>main,html.hp body>footer,html.hp body>.notice{position:relative;z-index:1}
@@ -757,6 +774,7 @@ html:not(.hp) .fog{display:none}
   </section>
 
   <section class="hp" id="homepoint" aria-labelledby="hpTitle">
+    <img class="hp-hero" src="img/hp-hero.webp" srcset="img/hp-hero-sm.webp 900w, img/hp-hero.webp 1672w" sizes="100vw" alt="Pilot in a black balaclava with arms crossed, looking straight at you through the fog, wearing the black HOME POINT hoodie with the GPS coordinates on the sleeve" width="1672" height="941">
     <div class="hp-fog" aria-hidden="true"></div><div class="hp-fog b" aria-hidden="true"></div>
     <div class="wrap hp-in">
       <div class="hp-copy">
@@ -771,10 +789,6 @@ html:not(.hp) .fog{display:none}
           <div><dt data-i>Sleeve</dt><dd data-i>GPS coordinates, optional</dd></div>
         </dl>
         <a class="btn light" href="#hpGrid" id="hpCta" data-i>See the collection <span class="dash"></span></a>
-      </div>
-      <div class="hp-media">
-        <img src="img/m-hp-b.webp" alt="Pilot in a black balaclava on a rock ledge above a misty Alpine valley, wearing the black HOME POINT hoodie" loading="lazy">
-        <img src="img/m-hp-f.webp" alt="Pilot in a black balaclava wearing the black HOME POINT hoodie with the small chest logo" loading="lazy">
       </div>
     </div>
   </section>
