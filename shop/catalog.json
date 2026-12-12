@@ -198,8 +198,8 @@
       "pilot": false
     },
     "bottle": {
-      "name": "Bottle 500 ml",
-      "chf": 35, "kg": 0.3,
+      "name": "Bottle 700 ml",
+      "chf": 39, "kg": 0.35,
       "sizes": null,
       "sizeLabel": "Size",
       "colors": {
