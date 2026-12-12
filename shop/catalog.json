@@ -40,7 +40,7 @@
       "sizeLabel": "Size",
       "colors": {
         "black": "Black",
-        "desert": "Desert"
+        "desert": "Desert Dust"
       },
       "pilot": false
     },
@@ -60,7 +60,7 @@
       "sizeLabel": "Size",
       "colors": {
         "black": "Black",
-        "desert": "Desert"
+        "desert": "Desert Dust"
       },
       "pilot": false
     },
@@ -82,7 +82,7 @@
       "sizeLabel": "Size",
       "colors": {
         "black": "Black",
-        "desert": "Desert"
+        "desert": "Desert Dust"
       },
       "pilot": false
     },
@@ -122,7 +122,7 @@
       ],
       "sizeLabel": "Size",
       "colors": {
-        "navy": "Navy Blue"
+        "navy": "French Navy"
       },
       "pilot": false
     },
@@ -141,7 +141,7 @@
       ],
       "sizeLabel": "Size",
       "colors": {
-        "desert": "Desert"
+        "desert": "Desert Dust"
       },
       "pilot": true
     },
@@ -160,7 +160,7 @@
       ],
       "sizeLabel": "Size",
       "colors": {
-        "olive": "Olive"
+        "olive": "Khaki"
       },
       "pilot": false
     },
@@ -180,7 +180,7 @@
       "sizeLabel": "Size",
       "colors": {
         "black": "Black",
-        "desert": "Desert"
+        "desert": "Desert Dust"
       },
       "pilot": false
     },
@@ -191,7 +191,7 @@
       "sizes": null,
       "sizeLabel": "Size",
       "colors": {
-        "clear": "Clear / Black"
+        "clear": "Nordic Black"
       },
       "pilot": false
     },
@@ -306,7 +306,7 @@
         "colors": {
           "heather": "Heather Grey",
           "stargazer": "Stargazer",
-          "navy": "Navy Blue",
+          "navy": "French Navy",
           "redearth": "Red Earth"
         },
         "pilot": false,
@@ -329,8 +329,8 @@
         ],
         "sizeLabel": "Size",
         "colors": {
-          "ash": "Grey",
-          "desert": "Desert",
+          "ash": "Cool Heather Grey",
+          "desert": "Desert Dust",
           "blueice": "Blue Ice",
           "redbrown": "Red Brown",
           "black": "Black"
@@ -356,9 +356,9 @@
         "sizeLabel": "Size",
         "colors": {
           "black": "Black",
-          "green": "Green",
-          "heather": "Grey",
-          "navy": "Navy Blue"
+          "green": "Bottle Green",
+          "heather": "Heather Grey",
+          "navy": "French Navy"
         },
         "pilot": false,
         "limit": 20
@@ -381,9 +381,9 @@
           "peche": "Fraiche Peche",
           "black": "Black",
           "heritage": "Heritage Brown",
-          "blue": "Blue",
+          "blue": "Mindful Blue",
           "aloe": "Aloe",
-          "teal": "Green"
+          "teal": "Glazed Green"
         },
         "pilot": false,
         "limit": 20
@@ -395,7 +395,7 @@
         "sizeLabel": "Size",
         "colors": {
           "stone": "Grey",
-          "sky": "Blue"
+          "sky": "Light Blue"
         },
         "pilot": false,
         "limit": 20
@@ -434,10 +434,10 @@
         "name": "Cap HOME POINT",
         "chf": 35, "kg": 0.15,
         "colors": {
-          "desert": "Desert",
+          "desert": "Beige",
           "black": "Black",
           "grey": "Grey",
-          "sky": "Sky Blue"
+          "sky": "Light Blue"
         },
         "pilot": false,
         "limit": 27,
@@ -516,12 +516,12 @@
         ],
         "sizeLabel": "Size",
         "colors": {
-          "anthracite": "Anthracite",
+          "anthracite": "Dark Heather Grey",
           "burgundy": "Burgundy",
           "stargazer": "Stargazer",
-          "stone": "Stone",
+          "stone": "Desert Dust",
           "peche": "Fraiche Peche",
-          "cream": "Cream Heather"
+          "cream": "Natural Raw"
         },
         "pilot": false,
         "limit": 27,
