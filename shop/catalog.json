@@ -184,19 +184,7 @@
       },
       "pilot": false
     },
-    "cap": {
-      "name": "Cap",
-      "chf": 35, "kg": 0.15,
-      "sizes": [
-        "Navy",
-        "Black"
-      ],
-      "sizeLabel": "Color",
-      "colors": {
-        "black": "Navy / Black"
-      },
-      "pilot": false
-    },
+    "cap": {"name": "Cap", "chf": 35, "kg": 0.15, "sizes": null, "sizeLabel": "Size", "colors": {"black": "Black", "navy": "Navy"}, "pilot": false},
     "bottle": {
       "name": "Bottle 700 ml",
       "chf": 39, "kg": 0.35,
