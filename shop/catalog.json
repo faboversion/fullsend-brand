@@ -6,10 +6,7 @@
     "close": "2099-12-31T23:00:00Z"
   },
   "currency": "chf",
-  "shipping": {
-    "chf": 15,
-    "freeFrom": 150
-  },
+  "shipping": {"chf": 15, "freeFrom": 150, "europe": 30, "world": 30, "worldHeavy": 55, "heavyFromKg": 2, "packKg": 0.2},
   "crew": {
     "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
     "pct": 20,
@@ -29,7 +26,7 @@
   "products": {
     "min": {
       "name": "Shirt Minimal Edition",
-      "chf": 38,
+      "chf": 38, "kg": 0.2,
       "sizes": [
         "XXS",
         "XS",
@@ -49,7 +46,7 @@
     },
     "free": {
       "name": "Shirt Freestyler",
-      "chf": 38,
+      "chf": 38, "kg": 0.2,
       "sizes": [
         "XXS",
         "XS",
@@ -69,7 +66,7 @@
     },
     "hood": {
       "name": "Hoodie",
-      "chf": 60,
+      "chf": 60, "kg": 0.7,
       "sizes": [
         "XXS",
         "XS",
@@ -91,7 +88,7 @@
     },
     "hoodmin": {
       "name": "Hoodie Minimal",
-      "chf": 60,
+      "chf": 60, "kg": 0.7,
       "sizes": [
         "XXS",
         "XS",
@@ -112,7 +109,7 @@
     },
     "soft": {
       "name": "Softshell Discoverer",
-      "chf": 105,
+      "chf": 105, "kg": 0.8,
       "sizes": [
         "S",
         "M",
@@ -131,7 +128,7 @@
     },
     "trek": {
       "name": "Fleece Trekker",
-      "chf": 90,
+      "chf": 90, "kg": 0.8,
       "sizes": [
         "XXS",
         "XS",
@@ -150,7 +147,7 @@
     },
     "bomber": {
       "name": "Bomber 16 Again",
-      "chf": 99,
+      "chf": 99, "kg": 0.8,
       "sizes": [
         "XXS",
         "XS",
@@ -169,7 +166,7 @@
     },
     "stepp": {
       "name": "Stepp Climber",
-      "chf": 99,
+      "chf": 99, "kg": 0.8,
       "sizes": [
         "XS",
         "S",
@@ -189,7 +186,7 @@
     },
     "cap": {
       "name": "Cap",
-      "chf": 35,
+      "chf": 35, "kg": 0.15,
       "sizes": [
         "Navy",
         "Black"
@@ -202,7 +199,7 @@
     },
     "bottle": {
       "name": "Bottle 500 ml",
-      "chf": 35,
+      "chf": 35, "kg": 0.3,
       "sizes": null,
       "sizeLabel": "Size",
       "colors": {
@@ -212,7 +209,7 @@
     },
     "ws-tee": {
       "name": "Shirt Winter Series 01",
-      "chf": 45,
+      "chf": 45, "kg": 0.2,
       "sizes": [
         "XXS",
         "XS",
@@ -232,7 +229,7 @@
     },
     "sw": {
       "name": "Changer Sweater",
-      "chf": 65,
+      "chf": 65, "kg": 0.7,
       "sizes": [
         "XXS",
         "XS",
@@ -256,7 +253,7 @@
     },
     "vest": {
       "name": "Sherpa Vest",
-      "chf": 95,
+      "chf": 95, "kg": 0.8,
       "sizes": [
         "XXS",
         "XS",
@@ -278,7 +275,7 @@
     },
     "jk": {
       "name": "Sherpa Jacket",
-      "chf": 105,
+      "chf": 105, "kg": 0.8,
       "sizes": [
         "XXS",
         "XS",
@@ -306,7 +303,7 @@
     "products": {
       "boxy": {
         "name": "Hoodie First Light Boxy",
-        "chf": 90,
+        "chf": 90, "kg": 0.8,
         "sizes": [
           "XXS",
           "XS",
@@ -329,7 +326,7 @@
       },
       "flhood": {
         "name": "Hoodie First Light",
-        "chf": 70,
+        "chf": 70, "kg": 0.7,
         "sizes": [
           "XXS",
           "XS",
@@ -355,7 +352,7 @@
       },
       "fltrain": {
         "name": "Sweatshirt Trainer First Light",
-        "chf": 65,
+        "chf": 65, "kg": 0.7,
         "sizes": [
           "XXS",
           "XS",
@@ -380,7 +377,7 @@
       },
       "flfree": {
         "name": "Shirt Freestyler First Light",
-        "chf": 45,
+        "chf": 45, "kg": 0.2,
         "sizes": [
           "XXS",
           "XS",
@@ -405,7 +402,7 @@
       },
       "flcap": {
         "name": "Cap First Light",
-        "chf": 35,
+        "chf": 35, "kg": 0.15,
         "sizes": null,
         "sizeLabel": "Size",
         "colors": {
@@ -417,7 +414,7 @@
       },
       "hpcruiser": {
         "name": "Hoodie Cruiser HOME POINT",
-        "chf": 89,
+        "chf": 89, "kg": 0.7,
         "sizes": [
           "XXS",
           "XS",
@@ -447,7 +444,7 @@
       },
       "hpcap": {
         "name": "Cap HOME POINT",
-        "chf": 35,
+        "chf": 35, "kg": 0.15,
         "colors": {
           "desert": "Desert",
           "black": "Black",
@@ -466,7 +463,7 @@
       },
       "hpnav": {
         "name": "Softshell Navigator HOME POINT",
-        "chf": 139,
+        "chf": 139, "kg": 0.8,
         "sizes": [
           "S",
           "M",
@@ -492,7 +489,7 @@
       },
       "hpdisc": {
         "name": "Softshell Discoverer HOME POINT",
-        "chf": 129,
+        "chf": 129, "kg": 0.8,
         "sizes": [
           "S",
           "M",
@@ -518,7 +515,7 @@
       },
       "hptee": {
         "name": "Shirt Freestyler HOME POINT",
-        "chf": 45,
+        "chf": 45, "kg": 0.2,
         "sizes": [
           "XXS",
           "XS",
