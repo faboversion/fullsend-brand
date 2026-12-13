@@ -1081,6 +1081,7 @@ const P=[
   {c:"stone",n:"Grey",img:["flcap-stone-front","flcap-stone-side","flcap-stone-back"]},
   {c:"sky",n:"Light Blue",img:["flcap-sky-front","flcap-sky-side","flcap-sky-back"]}],ed:[]},
  {id:"espolo",hide:1,cat:"Shirts",tag:"New",name:"Polo Prepster",sub:"FULL SEND Essentials · small chest logo",mc:"black",feat:["Regular fit, unisex","Flat-knit rib collar and sleeve cuffs","Two-button placket in matching colour","Reinforced side slits","Panel washed for a soft hand","100% organic cotton piqué, 240 g/m²"],v:[{c:"black",n:"Black",img:["espolo-black"]},{c:"khaki",n:"Khaki",img:["espolo-khaki"]},{c:"glazed",n:"Glazed Green",img:["espolo-glazed"]},{c:"navy",n:"French Navy",img:["espolo-navy"]},{c:"burgundy",n:"Burgundy",img:["espolo-burgundy"]},{c:"white",n:"White",img:["espolo-white"]},{c:"nispero",n:"Nispero",img:["espolo-nispero"]},{c:"latte",n:"Latte",img:["espolo-latte"]}],ed:[]},
+ {id:"estrek",hide:1,cat:"Jackets",tag:"New",name:"Fleece Trekker",sub:"FULL SEND Essentials · small chest logo",mc:"black",feat:["Unisex fleece jacket made from 100% recycled polyester","Brushed inside and out with anti-pilling treatment","Nylon zipper with metal pull and cord end","Side pockets with concealed zippers","Contrasting softshell panels on shoulder yoke and collar","Elastic binding at hem and cuffs"],v:[{c:"black",n:"Black",img:["estrek-black"]},{c:"navy",n:"French Navy",img:["estrek-navy"]},{c:"desert",n:"Desert Dust",img:["estrek-desert"]}],ed:[]},
  {id:"min",cat:"Shirts",name:"Shirt Minimal Edition",sub:"Small chest logo",mc:"desert",models:[["m2-min-f","f"]],feat:T.tee,v:[{c:"black",n:"Black",img:["tee-min-black"]},{c:"desert",n:"Desert Dust",img:["tee-min-desert"]}],ed:["ed-minimal"]},
  {id:"free",cat:"Shirts",name:"Shirt Freestyler",sub:"Full chest logo",mc:"black",models:[["m2-free-f","f"]],feat:T.tee,v:[{c:"black",n:"Black",img:["tee-free-black"]},{c:"desert",n:"Desert Dust",img:["tee-free-desert"]}],ed:["ed-og","ed-colors"]},
  {id:"hood",cat:"Hoodies",name:"Hoodie",sub:"Full chest logo",mc:"desert",models:[["m2-hood-f","f"]],feat:T.hood,v:[{c:"black",n:"Black",img:["hood-black"]},{c:"desert",n:"Desert Dust",img:["hood-desert"]}],ed:["ed-hoodie"]},
@@ -1188,7 +1189,7 @@ const CH={
  vest:mk(S8,[48,50,52,56,59,62,66,70],[59,62,66,70,72,74.5,76.5,79]),
  jk:mk(S8,[51,53,55,59,62,65,69,73],[61,64,68,72,74,76.5,78.5,81])
 };
-const CHART={espolo:CH.polo,"ws-tee":CH.tee,min:CH.tee,free:CH.tee,hood:CH.hood,hoodmin:CH.hood,flhood:CH.hood,flfree:CH.tee,fltrain:CH.train,boxy:CH.boxy,sw:CH.sweat,soft:CH.soft,hpnav:CH.soft,hptee:CH.tee,hpdisc:CH.soft,hpcruiser:CH.hood,trek:CH.trek,bomber:CH.bomber,stepp:CH.stepp,vest:CH.vest,jk:CH.jk};
+const CHART={estrek:CH.trek,espolo:CH.polo,"ws-tee":CH.tee,min:CH.tee,free:CH.tee,hood:CH.hood,hoodmin:CH.hood,flhood:CH.hood,flfree:CH.tee,fltrain:CH.train,boxy:CH.boxy,sw:CH.sweat,soft:CH.soft,hpnav:CH.soft,hptee:CH.tee,hpdisc:CH.soft,hpcruiser:CH.hood,trek:CH.trek,bomber:CH.bomber,stepp:CH.stepp,vest:CH.vest,jk:CH.jk};
 const TOL=[{n:"Tight",a:1.5,b:2},{n:"Normal",a:3,b:4},{n:"Relaxed",a:5,b:6}];
 let tol=1,ffCat="All";
 const ffW=document.getElementById('ffW'),ffL=document.getElementById('ffL'),ffGrid=document.getElementById('ffGrid');
@@ -1295,6 +1296,7 @@ const SHOP={
  jk:{chf:105,eur:115,sz:Z8,e:{black:499319296,desert:2003877312,burgundy:468527718}},
  min:{chf:38,eur:40,sz:Z8,e:{black:844339820,desert:1060568791}},
  espolo:{chf:49,eur:52,sz:Z10,e:{black:900000001,khaki:900000002,glazed:900000003,navy:900000004,burgundy:900000005,white:900000006,nispero:900000007,latte:900000008}},
+ estrek:{chf:79,eur:84,sz:Z8,e:{black:900000101,navy:900000102,desert:900000103}},
  free:{chf:38,eur:40,sz:Z8,e:{black:1594818545,desert:429427269}},
  boxy:{chf:90,eur:99,sz:Z8,e:{heather:"boxy-heather",stargazer:"boxy-stargazer",navy:"boxy-navy",redearth:"boxy-redearth"}},
  hpcruiser:{chf:89,eur:98,sz:Z10,coord:true,e:{stone:"hp-stone",black:"hp-black",greenbay:"hp-greenbay",heritage:"hp-heritage"}},
