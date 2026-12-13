@@ -254,8 +254,8 @@
       "sizeLabel": "Size",
       "colors": {
         "black": "Black",
-        "burgundy": "Burgundy",
-        "desert": "Desert"
+        "burgundy": "Red Brown",
+        "desert": "Desert Dust"
       },
       "pilot": false,
       "limit": 5
