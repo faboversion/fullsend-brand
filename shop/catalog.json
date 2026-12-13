@@ -10,7 +10,7 @@
   "crew": {
     "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
     "pct": 20,
-    "perItem": {"espolo": 10, "estrek": 10, 
+    "perItem": {"espolo": 10, "estee": 8, "estrek": 10, 
       "min": 30,
       "free": 30,
       "boxy": 15,
@@ -289,6 +289,7 @@
     "label": "1 February 2027",
     "products": {
     "estrek": {"name": "Fleece Trekker", "chf": 79, "kg": 0.8, "sizes": ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"], "sizeLabel": "Size", "colors": {"black": "Black", "navy": "French Navy", "desert": "Desert Dust"}, "pilot": false, "opens": "2099-12-31T00:00:00+01:00", "opensText": {"en": "Coming soon", "de": "Bald erhältlich"}},
+    "estee": {"name": "Shirt Freestyler Essentials", "chf": 35, "kg": 0.2, "sizes": ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"], "sizeLabel": "Size", "colors": {"black": "Black", "heather": "Heather Grey", "white": "White", "desert": "Desert Dust", "haze": "Heather Haze", "glazed": "Glazed Green", "burgundy": "Burgundy"}, "pilot": false, "opens": "2099-12-31T00:00:00+01:00", "opensText": {"en": "Coming soon", "de": "Bald erhältlich"}},
     "espolo": {"name": "Polo Prepster", "chf": 49, "kg": 0.25, "sizes": ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"], "sizeLabel": "Size", "colors": {"black": "Black", "khaki": "Khaki", "glazed": "Glazed Green", "navy": "French Navy", "burgundy": "Burgundy", "white": "White", "nispero": "Nispero", "latte": "Latte"}, "pilot": false, "opens": "2099-12-31T00:00:00+01:00", "opensText": {"en": "Coming soon", "de": "Bald erhältlich"}},
       "boxy": {
         "name": "Hoodie First Light Boxy",
