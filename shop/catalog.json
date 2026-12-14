@@ -447,6 +447,233 @@
     "burgundy": "Burgundy"
    },
    "pilot": false
+  },
+  "boxy": {
+   "name": "Hoodie First Light Boxy",
+   "chf": 90,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "heather": "Heather Grey",
+    "stargazer": "Stargazer",
+    "navy": "French Navy",
+    "redearth": "Red Earth"
+   },
+   "pilot": false,
+   "limit": 20
+  },
+  "flhood": {
+   "name": "Hoodie First Light",
+   "chf": 70,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "ash": "Cool Heather Grey",
+    "desert": "Desert Dust",
+    "blueice": "Blue Ice",
+    "redbrown": "Red Brown",
+    "black": "Black"
+   },
+   "pilot": false,
+   "limit": 20
+  },
+  "fltrain": {
+   "name": "Sweatshirt Trainer First Light",
+   "chf": 65,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "green": "Bottle Green",
+    "heather": "Heather Grey",
+    "navy": "French Navy"
+   },
+   "pilot": false,
+   "limit": 20
+  },
+  "flfree": {
+   "name": "Shirt Freestyler First Light",
+   "chf": 45,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "peche": "Fraiche Peche",
+    "black": "Black",
+    "heritage": "Heritage Brown",
+    "blue": "Mindful Blue",
+    "aloe": "Aloe",
+    "teal": "Glazed Green"
+   },
+   "pilot": false,
+   "limit": 20
+  },
+  "flcap": {
+   "name": "Cap First Light",
+   "chf": 35,
+   "kg": 0.15,
+   "sizes": null,
+   "sizeLabel": "Size",
+   "colors": {
+    "stone": "Grey",
+    "sky": "Light Blue"
+   },
+   "pilot": false,
+   "limit": 20
+  },
+  "hpcruiser": {
+   "name": "Hoodie Cruiser HOME POINT",
+   "chf": 89,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "stone": "Stone",
+    "black": "Black",
+    "greenbay": "Green Bay",
+    "heritage": "Heritage Brown"
+   },
+   "pilot": true,
+   "limit": 27
+  },
+  "hpcap": {
+   "name": "Cap HOME POINT",
+   "chf": 35,
+   "kg": 0.15,
+   "colors": {
+    "desert": "Beige",
+    "black": "Black",
+    "grey": "Grey",
+    "sky": "Light Blue"
+   },
+   "pilot": false,
+   "limit": 27,
+   "sizes": null,
+   "sizeLabel": "Size"
+  },
+  "hpnav": {
+   "name": "Softshell Navigator HOME POINT",
+   "chf": 139,
+   "kg": 0.8,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "navy": "French Navy"
+   },
+   "pilot": true,
+   "limit": 27
+  },
+  "hpdisc": {
+   "name": "Softshell Discoverer HOME POINT",
+   "chf": 129,
+   "kg": 0.8,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "anthracite": "Anthracite",
+    "black": "Black"
+   },
+   "pilot": false,
+   "limit": 27
+  },
+  "hptee": {
+   "name": "Shirt Freestyler HOME POINT",
+   "chf": 45,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "anthracite": "Dark Heather Grey",
+    "burgundy": "Burgundy",
+    "stargazer": "Stargazer",
+    "stone": "Desert Dust",
+    "peche": "Fraiche Peche",
+    "cream": "Natural Raw"
+   },
+   "pilot": false,
+   "limit": 27
   }
  },
  "coupons": [
