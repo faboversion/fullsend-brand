@@ -1,711 +1,748 @@
 {
-  "updated": "2026-12-13",
-  "drop": {
-    "name": "FULL SEND Shop",
-    "open": "2026-12-08T17:50:00+01:00",
-    "close": "2099-12-31T23:00:00Z"
-  },
-  "currency": "chf",
-  "shipping": {
-    "chf": 15,
-    "freeFrom": 150,
-    "europe": 30,
-    "world": 30,
-    "worldHeavy": 55,
-    "heavyFromKg": 2,
-    "packKg": 0.2
-  },
-  "crew": {
-    "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
-    "pct": 20,
-    "perItem": {
-      "espolo": 10,
-      "estrain": 10,
-      "estrainfs": 10,
-      "estee": 8,
-      "estrek": 10,
-      "min": 30,
-      "free": 30,
-      "boxy": 15,
-      "soft": 18,
-      "trek": 16,
-      "bomber": 16,
-      "vest": 19,
-      "hpcruiser": 15,
-      "hpnav": 15,
-      "hpdisc": 15
-    }
-  },
-  "products": {
-    "min": {
-      "name": "Shirt Minimal Edition",
-      "chf": 38,
-      "kg": 0.2,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "desert": "Desert Dust"
-      },
-      "pilot": false
-    },
-    "free": {
-      "name": "Shirt Freestyler",
-      "chf": 38,
-      "kg": 0.2,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "desert": "Desert Dust"
-      },
-      "pilot": false
-    },
-    "hood": {
-      "name": "Hoodie",
-      "chf": 60,
-      "kg": 0.7,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "desert": "Desert Dust"
-      },
-      "pilot": false
-    },
-    "hoodmin": {
-      "name": "Hoodie Minimal",
-      "chf": 60,
-      "kg": 0.7,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black"
-      },
-      "pilot": false
-    },
-    "soft": {
-      "name": "Softshell Discoverer",
-      "chf": 105,
-      "kg": 0.8,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "navy": "French Navy"
-      },
-      "pilot": false
-    },
-    "trek": {
-      "name": "Fleece Trekker",
-      "chf": 90,
-      "kg": 0.8,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "desert": "Desert Dust"
-      },
-      "pilot": true
-    },
-    "bomber": {
-      "name": "Bomber 16 Again",
-      "chf": 99,
-      "kg": 0.8,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "olive": "Khaki"
-      },
-      "pilot": false
-    },
-    "stepp": {
-      "name": "Stepp Climber",
-      "chf": 99,
-      "kg": 0.8,
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "desert": "Desert Dust"
-      },
-      "pilot": false
-    },
-    "cap": {
-      "name": "Cap",
-      "chf": 35,
-      "kg": 0.15,
-      "sizes": null,
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "navy": "Navy"
-      },
-      "pilot": false
-    },
-    "bottle": {
-      "name": "Bottle 700 ml",
-      "chf": 39,
-      "kg": 0.35,
-      "sizes": null,
-      "sizeLabel": "Size",
-      "colors": {
-        "clear": "Nordic Black"
-      },
-      "pilot": false
-    },
-    "ws-tee": {
-      "name": "Shirt Winter Series 01",
-      "chf": 45,
-      "kg": 0.2,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "heather": "Heather Grey"
-      },
-      "pilot": false,
-      "limit": 5
-    },
-    "sw": {
-      "name": "Changer Sweater",
-      "chf": 65,
-      "kg": 0.7,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "grey": "Dark Heather Grey",
-        "burgundy": "Burgundy"
-      },
-      "pilot": false,
-      "limit": 5
-    },
-    "vest": {
-      "name": "Sherpa Vest",
-      "chf": 95,
-      "kg": 0.8,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "burgundy": "Red Brown",
-        "desert": "Desert Dust"
-      },
-      "pilot": false,
-      "limit": 5
-    },
-    "jk": {
-      "name": "Sherpa Jacket",
-      "chf": 105,
-      "kg": 0.8,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "desert": "Desert Dust",
-        "burgundy": "Red Brown"
-      },
-      "pilot": false,
-      "limit": 5
-    },
-    "espolo": {
-      "name": "Polo Prepster",
-      "chf": 49,
-      "kg": 0.25,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "khaki": "Khaki",
-        "glazed": "Glazed Green",
-        "navy": "French Navy",
-        "burgundy": "Burgundy",
-        "white": "White",
-        "nispero": "Nispero",
-        "latte": "Latte"
-      },
-      "pilot": false
-    },
-    "estrek": {
-      "name": "Fleece Trekker",
-      "chf": 79,
-      "kg": 0.8,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "navy": "French Navy",
-        "desert": "Desert Dust"
-      },
-      "pilot": false
-    },
-    "estee": {
-      "name": "Shirt Freestyler Essentials",
-      "chf": 35,
-      "kg": 0.2,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "black": "Black",
-        "heather": "Heather Grey",
-        "white": "White",
-        "desert": "Desert Dust",
-        "haze": "Heather Haze",
-        "glazed": "Glazed Green",
-        "burgundy": "Burgundy"
-      },
-      "pilot": false
-    },
-    "estrain": {
-      "name": "Trainer Essentials",
-      "chf": 55,
-      "kg": 0.7,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "heather": "Heather Grey",
-        "navy": "French Navy",
-        "green": "Bottle Green",
-        "desert": "Desert Dust",
-        "burgundy": "Burgundy"
-      },
-      "pilot": false
-    },
-    "estrainfs": {
-      "name": "Trainer Essentials Logo",
-      "chf": 55,
-      "kg": 0.7,
-      "sizes": [
-        "XXS",
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL",
-        "4XL",
-        "5XL"
-      ],
-      "sizeLabel": "Size",
-      "colors": {
-        "heather": "Heather Grey",
-        "navy": "French Navy",
-        "green": "Bottle Green",
-        "desert": "Desert Dust",
-        "burgundy": "Burgundy"
-      },
-      "pilot": false
-    }
-  },
-  "coupons": [],
-  "upcoming": {
-    "opens": "2027-02-01T00:00:00+01:00",
-    "label": "1 February 2027",
-    "products": {
-      "boxy": {
-        "name": "Hoodie First Light Boxy",
-        "chf": 90,
-        "kg": 0.8,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "heather": "Heather Grey",
-          "stargazer": "Stargazer",
-          "navy": "French Navy",
-          "redearth": "Red Earth"
-        },
-        "pilot": false,
-        "limit": 20
-      },
-      "flhood": {
-        "name": "Hoodie First Light",
-        "chf": 70,
-        "kg": 0.7,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL",
-          "4XL",
-          "5XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "ash": "Cool Heather Grey",
-          "desert": "Desert Dust",
-          "blueice": "Blue Ice",
-          "redbrown": "Red Brown",
-          "black": "Black"
-        },
-        "pilot": false,
-        "limit": 20
-      },
-      "fltrain": {
-        "name": "Sweatshirt Trainer First Light",
-        "chf": 65,
-        "kg": 0.7,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL",
-          "4XL",
-          "5XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "black": "Black",
-          "green": "Bottle Green",
-          "heather": "Heather Grey",
-          "navy": "French Navy"
-        },
-        "pilot": false,
-        "limit": 20
-      },
-      "flfree": {
-        "name": "Shirt Freestyler First Light",
-        "chf": 45,
-        "kg": 0.2,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "peche": "Fraiche Peche",
-          "black": "Black",
-          "heritage": "Heritage Brown",
-          "blue": "Mindful Blue",
-          "aloe": "Aloe",
-          "teal": "Glazed Green"
-        },
-        "pilot": false,
-        "limit": 20
-      },
-      "flcap": {
-        "name": "Cap First Light",
-        "chf": 35,
-        "kg": 0.15,
-        "sizes": null,
-        "sizeLabel": "Size",
-        "colors": {
-          "stone": "Grey",
-          "sky": "Light Blue"
-        },
-        "pilot": false,
-        "limit": 20
-      },
-      "hpcruiser": {
-        "name": "Hoodie Cruiser HOME POINT",
-        "chf": 89,
-        "kg": 0.7,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL",
-          "4XL",
-          "5XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "stone": "Stone",
-          "black": "Black",
-          "greenbay": "Green Bay",
-          "heritage": "Heritage Brown"
-        },
-        "pilot": true,
-        "limit": 27,
-        "opens": "2026-12-28T00:00:00+01:00",
-        "opensText": {
-          "en": "Available from 28 December",
-          "de": "Bestellbar ab 28. Dezember"
-        }
-      },
-      "hpcap": {
-        "name": "Cap HOME POINT",
-        "chf": 35,
-        "kg": 0.15,
-        "colors": {
-          "desert": "Beige",
-          "black": "Black",
-          "grey": "Grey",
-          "sky": "Light Blue"
-        },
-        "pilot": false,
-        "limit": 27,
-        "opens": "2026-12-28T00:00:00+01:00",
-        "opensText": {
-          "en": "Available from 28 December",
-          "de": "Bestellbar ab 28. Dezember"
-        },
-        "sizes": null,
-        "sizeLabel": "Size"
-      },
-      "hpnav": {
-        "name": "Softshell Navigator HOME POINT",
-        "chf": 139,
-        "kg": 0.8,
-        "sizes": [
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL",
-          "4XL",
-          "5XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "black": "Black",
-          "navy": "French Navy"
-        },
-        "pilot": true,
-        "limit": 27,
-        "opens": "2026-12-28T00:00:00+01:00",
-        "opensText": {
-          "en": "Available from 28 December",
-          "de": "Bestellbar ab 28. Dezember"
-        }
-      },
-      "hpdisc": {
-        "name": "Softshell Discoverer HOME POINT",
-        "chf": 129,
-        "kg": 0.8,
-        "sizes": [
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL",
-          "4XL",
-          "5XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "anthracite": "Anthracite",
-          "black": "Black"
-        },
-        "pilot": false,
-        "limit": 27,
-        "opens": "2026-12-28T00:00:00+01:00",
-        "opensText": {
-          "en": "Available from 28 December",
-          "de": "Bestellbar ab 28. Dezember"
-        }
-      },
-      "hptee": {
-        "name": "Shirt Freestyler HOME POINT",
-        "chf": 45,
-        "kg": 0.2,
-        "sizes": [
-          "XXS",
-          "XS",
-          "S",
-          "M",
-          "L",
-          "XL",
-          "XXL",
-          "3XL"
-        ],
-        "sizeLabel": "Size",
-        "colors": {
-          "anthracite": "Dark Heather Grey",
-          "burgundy": "Burgundy",
-          "stargazer": "Stargazer",
-          "stone": "Desert Dust",
-          "peche": "Fraiche Peche",
-          "cream": "Natural Raw"
-        },
-        "pilot": false,
-        "limit": 27,
-        "opens": "2026-12-28T00:00:00+01:00",
-        "opensText": {
-          "en": "Available from 28 December",
-          "de": "Bestellbar ab 28. Dezember"
-        }
-      }
-    }
+ "updated": "2026-12-14",
+ "drop": {
+  "name": "FULL SEND Shop",
+  "open": "2026-12-08T17:50:00+01:00",
+  "close": "2099-12-31T23:00:00Z"
+ },
+ "currency": "chf",
+ "shipping": {
+  "chf": 15,
+  "freeFrom": 150,
+  "europe": 30,
+  "world": 30,
+  "worldHeavy": 55,
+  "heavyFromKg": 2,
+  "packKg": 0.2
+ },
+ "crew": {
+  "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
+  "pct": 20,
+  "perItem": {
+   "espolo": 10,
+   "estrain": 10,
+   "estrainfs": 10,
+   "estee": 8,
+   "estrek": 10,
+   "min": 30,
+   "free": 30,
+   "boxy": 15,
+   "soft": 18,
+   "trek": 16,
+   "bomber": 16,
+   "vest": 19,
+   "hpcruiser": 15,
+   "hpnav": 15,
+   "hpdisc": 15
   }
+ },
+ "products": {
+  "min": {
+   "name": "Shirt Minimal Edition",
+   "chf": 38,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert Dust"
+   },
+   "pilot": false
+  },
+  "free": {
+   "name": "Shirt Freestyler",
+   "chf": 38,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert Dust"
+   },
+   "pilot": false
+  },
+  "hood": {
+   "name": "Hoodie",
+   "chf": 60,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert Dust"
+   },
+   "pilot": false
+  },
+  "hoodmin": {
+   "name": "Hoodie Minimal",
+   "chf": 60,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black"
+   },
+   "pilot": false
+  },
+  "soft": {
+   "name": "Softshell Discoverer",
+   "chf": 105,
+   "kg": 0.8,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "navy": "French Navy"
+   },
+   "pilot": false
+  },
+  "trek": {
+   "name": "Fleece Trekker",
+   "chf": 90,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "desert": "Desert Dust"
+   },
+   "pilot": true
+  },
+  "bomber": {
+   "name": "Bomber 16 Again",
+   "chf": 99,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "olive": "Khaki"
+   },
+   "pilot": false
+  },
+  "stepp": {
+   "name": "Stepp Climber",
+   "chf": 99,
+   "kg": 0.8,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert Dust"
+   },
+   "pilot": false
+  },
+  "cap": {
+   "name": "Cap",
+   "chf": 35,
+   "kg": 0.15,
+   "sizes": null,
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "navy": "Navy"
+   },
+   "pilot": false
+  },
+  "bottle": {
+   "name": "Bottle 700 ml",
+   "chf": 39,
+   "kg": 0.35,
+   "sizes": null,
+   "sizeLabel": "Size",
+   "colors": {
+    "clear": "Nordic Black"
+   },
+   "pilot": false
+  },
+  "ws-tee": {
+   "name": "Shirt Winter Series 01",
+   "chf": 45,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "heather": "Heather Grey"
+   },
+   "pilot": false,
+   "limit": 5
+  },
+  "sw": {
+   "name": "Changer Sweater",
+   "chf": 65,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "grey": "Dark Heather Grey",
+    "burgundy": "Burgundy"
+   },
+   "pilot": false,
+   "limit": 5
+  },
+  "vest": {
+   "name": "Sherpa Vest",
+   "chf": 95,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "burgundy": "Red Brown",
+    "desert": "Desert Dust"
+   },
+   "pilot": false,
+   "limit": 5
+  },
+  "jk": {
+   "name": "Sherpa Jacket",
+   "chf": 105,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "desert": "Desert Dust",
+    "burgundy": "Red Brown"
+   },
+   "pilot": false,
+   "limit": 5
+  },
+  "espolo": {
+   "name": "Polo Prepster",
+   "chf": 49,
+   "kg": 0.25,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "khaki": "Khaki",
+    "glazed": "Glazed Green",
+    "navy": "French Navy",
+    "burgundy": "Burgundy",
+    "white": "White",
+    "nispero": "Nispero",
+    "latte": "Latte"
+   },
+   "pilot": false
+  },
+  "estrek": {
+   "name": "Fleece Trekker",
+   "chf": 79,
+   "kg": 0.8,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "navy": "French Navy",
+    "desert": "Desert Dust"
+   },
+   "pilot": false
+  },
+  "estee": {
+   "name": "Shirt Freestyler Essentials",
+   "chf": 35,
+   "kg": 0.2,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "black": "Black",
+    "heather": "Heather Grey",
+    "white": "White",
+    "desert": "Desert Dust",
+    "haze": "Heather Haze",
+    "glazed": "Glazed Green",
+    "burgundy": "Burgundy"
+   },
+   "pilot": false
+  },
+  "estrain": {
+   "name": "Trainer Essentials",
+   "chf": 55,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "heather": "Heather Grey",
+    "navy": "French Navy",
+    "green": "Bottle Green",
+    "desert": "Desert Dust",
+    "burgundy": "Burgundy"
+   },
+   "pilot": false
+  },
+  "estrainfs": {
+   "name": "Trainer Essentials Logo",
+   "chf": 55,
+   "kg": 0.7,
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "sizeLabel": "Size",
+   "colors": {
+    "heather": "Heather Grey",
+    "navy": "French Navy",
+    "green": "Bottle Green",
+    "desert": "Desert Dust",
+    "burgundy": "Burgundy"
+   },
+   "pilot": false
+  }
+ },
+ "coupons": [
+  {
+   "sha256": "f259e4a0cd7fbc27f42b24f622006c1408c2baf37710c546f377d2b5e6786712",
+   "label": "Creator",
+   "pct": 20,
+   "perItem": {
+    "min": 29,
+    "free": 29,
+    "hood": 18,
+    "hoodmin": 18,
+    "soft": 15,
+    "trek": 13,
+    "bomber": 13,
+    "stepp": 27,
+    "cap": 27,
+    "bottle": 32,
+    "ws-tee": 22,
+    "sw": 21,
+    "vest": 16,
+    "jk": 19,
+    "espolo": 17,
+    "estrek": 11,
+    "estee": 23,
+    "estrain": 15,
+    "estrainfs": 15,
+    "boxy": 16,
+    "flhood": 18,
+    "fltrain": 16,
+    "flfree": 40,
+    "flcap": 27,
+    "hpcruiser": 26,
+    "hpcap": 27,
+    "hpnav": 24,
+    "hpdisc": 24,
+    "hptee": 22
+   }
+  }
+ ],
+ "upcoming": {
+  "opens": "2027-02-01T00:00:00+01:00",
+  "label": "1 February 2027",
+  "products": {
+   "boxy": {
+    "name": "Hoodie First Light Boxy",
+    "chf": 90,
+    "kg": 0.8,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "heather": "Heather Grey",
+     "stargazer": "Stargazer",
+     "navy": "French Navy",
+     "redearth": "Red Earth"
+    },
+    "pilot": false,
+    "limit": 20
+   },
+   "flhood": {
+    "name": "Hoodie First Light",
+    "chf": 70,
+    "kg": 0.7,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL",
+     "5XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "ash": "Cool Heather Grey",
+     "desert": "Desert Dust",
+     "blueice": "Blue Ice",
+     "redbrown": "Red Brown",
+     "black": "Black"
+    },
+    "pilot": false,
+    "limit": 20
+   },
+   "fltrain": {
+    "name": "Sweatshirt Trainer First Light",
+    "chf": 65,
+    "kg": 0.7,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL",
+     "5XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "black": "Black",
+     "green": "Bottle Green",
+     "heather": "Heather Grey",
+     "navy": "French Navy"
+    },
+    "pilot": false,
+    "limit": 20
+   },
+   "flfree": {
+    "name": "Shirt Freestyler First Light",
+    "chf": 45,
+    "kg": 0.2,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "peche": "Fraiche Peche",
+     "black": "Black",
+     "heritage": "Heritage Brown",
+     "blue": "Mindful Blue",
+     "aloe": "Aloe",
+     "teal": "Glazed Green"
+    },
+    "pilot": false,
+    "limit": 20
+   },
+   "flcap": {
+    "name": "Cap First Light",
+    "chf": 35,
+    "kg": 0.15,
+    "sizes": null,
+    "sizeLabel": "Size",
+    "colors": {
+     "stone": "Grey",
+     "sky": "Light Blue"
+    },
+    "pilot": false,
+    "limit": 20
+   },
+   "hpcruiser": {
+    "name": "Hoodie Cruiser HOME POINT",
+    "chf": 89,
+    "kg": 0.7,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL",
+     "5XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "stone": "Stone",
+     "black": "Black",
+     "greenbay": "Green Bay",
+     "heritage": "Heritage Brown"
+    },
+    "pilot": true,
+    "limit": 27,
+    "opens": "2026-12-28T00:00:00+01:00",
+    "opensText": {
+     "en": "Available from 28 December",
+     "de": "Bestellbar ab 28. Dezember"
+    }
+   },
+   "hpcap": {
+    "name": "Cap HOME POINT",
+    "chf": 35,
+    "kg": 0.15,
+    "colors": {
+     "desert": "Beige",
+     "black": "Black",
+     "grey": "Grey",
+     "sky": "Light Blue"
+    },
+    "pilot": false,
+    "limit": 27,
+    "opens": "2026-12-28T00:00:00+01:00",
+    "opensText": {
+     "en": "Available from 28 December",
+     "de": "Bestellbar ab 28. Dezember"
+    },
+    "sizes": null,
+    "sizeLabel": "Size"
+   },
+   "hpnav": {
+    "name": "Softshell Navigator HOME POINT",
+    "chf": 139,
+    "kg": 0.8,
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL",
+     "5XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "black": "Black",
+     "navy": "French Navy"
+    },
+    "pilot": true,
+    "limit": 27,
+    "opens": "2026-12-28T00:00:00+01:00",
+    "opensText": {
+     "en": "Available from 28 December",
+     "de": "Bestellbar ab 28. Dezember"
+    }
+   },
+   "hpdisc": {
+    "name": "Softshell Discoverer HOME POINT",
+    "chf": 129,
+    "kg": 0.8,
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL",
+     "5XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "anthracite": "Anthracite",
+     "black": "Black"
+    },
+    "pilot": false,
+    "limit": 27,
+    "opens": "2026-12-28T00:00:00+01:00",
+    "opensText": {
+     "en": "Available from 28 December",
+     "de": "Bestellbar ab 28. Dezember"
+    }
+   },
+   "hptee": {
+    "name": "Shirt Freestyler HOME POINT",
+    "chf": 45,
+    "kg": 0.2,
+    "sizes": [
+     "XXS",
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL"
+    ],
+    "sizeLabel": "Size",
+    "colors": {
+     "anthracite": "Dark Heather Grey",
+     "burgundy": "Burgundy",
+     "stargazer": "Stargazer",
+     "stone": "Desert Dust",
+     "peche": "Fraiche Peche",
+     "cream": "Natural Raw"
+    },
+    "pilot": false,
+    "limit": 27,
+    "opens": "2026-12-28T00:00:00+01:00",
+    "opensText": {
+     "en": "Available from 28 December",
+     "de": "Bestellbar ab 28. Dezember"
+    }
+   }
+  }
+ }
 }

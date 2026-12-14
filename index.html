@@ -1433,7 +1433,7 @@ function buildD(){const O=lastOrder,o=O.o,n=money,pi=PAYINFO[O.pay];
   nr:O.nr,date:O.date,payName:t(O.pay),
   cust:[`${o.pre} ${o.name}`,o.street,`${o.zip} ${o.city}`,o.country,o.email,o.phone,'Instagram: '+o.insta].map(x=>String(x||'').trim()),
   items:O.items.map(x=>({name:x.n,sub:[t(x.cn),x.s==='Yes'?t('One size'):t(x.s),x.pilot?((SHOP[x.id]||{}).coord?t(x.pilot):t('Pilot name')+': '+x.pilot):''].filter(Boolean).join(' · '),c:n(x.chf),e:String(x.eur)})),
-  ship:{c:n(shipC()),e:String(shipC())},disc:O.crew?{l:t('Crew discount'),c:'-'+n(O.dC),e:'-'+(Number.isInteger(O.dE)?O.dE:O.dE.toFixed(2))}:null,tot:{c:n(O.totC),e:Number.isInteger(O.totE)?String(O.totE):O.totE.toFixed(2)},
+  ship:{c:n(shipC()),e:String(shipC())},disc:O.crew?{l:t((CP?CP.label:'Crew')+' discount'),c:'-'+n(O.dC),e:'-'+(Number.isInteger(O.dE)?O.dE:O.dE.toFixed(2))}:null,tot:{c:n(O.totC),e:Number.isInteger(O.totE)?String(O.totE):O.totE.toFixed(2)},
   payRows:pi?pi.rows.map(([l,v])=>[t(l),t(v)]):[],payOther:t("Write us a DM on Instagram and we'll sort out the payment with you."),
   note:String(o.note||'').trim(),notice:t('Please keep this confirmation. You will not receive an order confirmation by email.'),contact:t('Questions? Write to @fullsend.brand on Instagram.'),
   footer:('FULL SEND · '+t('Independent FPV streetwear')).toUpperCase()};
@@ -1453,7 +1453,7 @@ CART.forEach(x=>{x.q=1;if(!x.eur&&SHOP[x.id])x.eur=SHOP[x.id].eur});CART=CART.fi
 const cartN=()=>CART.length,cartT=()=>CART.reduce((a,x)=>a+x.chf,0),cartE=()=>CART.reduce((a,x)=>a+(x.eur||0),0);
 /* ---------- Crew coupon ---------- */
 /* coupons: sha256 of the upper-case code; the license worker checks the same list (shop/catalog.json) */
-const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{min:30,free:30,boxy:15,hpcruiser:15,hpnav:15,hpdisc:15,soft:18,trek:16,bomber:16,vest:19},msg:'Crew discount applied'}];
+const COUPONS=[{h:'8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b',label:'Crew',pct:20,item:{espolo:10,estrain:10,estrainfs:10,estee:8,estrek:10,min:30,free:30,boxy:15,soft:18,trek:16,bomber:16,vest:19,hpcruiser:15,hpnav:15,hpdisc:15},msg:'Crew discount applied'},{h:'f259e4a0cd7fbc27f42b24f622006c1408c2baf37710c546f377d2b5e6786712',label:'Creator',pct:20,item:{min:29,free:29,hood:18,hoodmin:18,soft:15,trek:13,bomber:13,stepp:27,cap:27,bottle:32,"ws-tee":22,sw:21,vest:16,jk:19,espolo:17,estrek:11,estee:23,estrain:15,estrainfs:15,boxy:16,flhood:18,fltrain:16,flfree:40,flcap:27,hpcruiser:26,hpcap:27,hpnav:24,hpdisc:24,hptee:22},msg:'Creator discount applied'}];
 let CP=null;try{const h=localStorage.getItem('fs-crew');if(localStorage.getItem('fs-crew-code'))CP=COUPONS.find(c=>c.h===h)||null}catch(e){}
 let CREW=!!CP;
 let CREDIT=null;try{CREDIT=JSON.parse(localStorage.getItem('fs-credit')||'null')}catch(e){}
@@ -1471,8 +1471,8 @@ const totC=()=>r2(cartT()-discC()-credC()+shipC()),totE=()=>r2(cartE()-discE()-c
 const sha=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 /* Crew link: fullsend-brand.com/?crew=CODE stores the crew code on this device. Crew sees the shop always open,
    upcoming editions included; the license worker checks the same code before it lets a closed or upcoming order through. */
-(function(){try{const m=location.search.match(/[?&]crew=([^&#]+)/i);if(!m)return;const v=decodeURIComponent(m[1]).trim().toUpperCase();
-  const clean=()=>{const u=new URL(location.href);u.searchParams.delete('crew');history.replaceState(null,'',u.pathname+u.search+u.hash)};
+(function(){try{const m=location.search.match(/[?&](?:crew|creator)=([^&#]+)/i);if(!m)return;const v=decodeURIComponent(m[1]).trim().toUpperCase();
+  const clean=()=>{const u=new URL(location.href);u.searchParams.delete('crew');u.searchParams.delete('creator');history.replaceState(null,'',u.pathname+u.search+u.hash)};
   sha(v).then(h=>{clean();const cp=COUPONS.find(c=>c.h===h);if(!cp)return;let had='';try{had=localStorage.getItem('fs-crew-code')||''}catch(e){}
     try{localStorage.setItem('fs-crew',h);localStorage.setItem('fs-crew-code',v);localStorage.removeItem('fs-credit')}catch(e){}
     if(had!==v)location.reload()}).catch(clean)}catch(e){}})();
@@ -1616,7 +1616,7 @@ function orderParams(o){
   CART.forEach(x=>{const k=x.e+'|'+x.s;if(!seen.has(k)){seen.add(k);add(x.e,x.s)}
     if(x.pilot&&SHOP[x.id].pilot&&!seen.has(x.e+'|pilot')){seen.add(x.e+'|pilot');add(x.e,SHOP[x.id].pilot)}});
   const cl=v=>String(v||'').trim().replace(/\s*\|\s*/g,' / ');
-  const note=['WEBSHOP ORDER'+(lastOrder?' '+lastOrder.nr:'')+(CREW?' '+CP.label.toUpperCase():''),'CUSTOMER: '+cl(o.pre)+' '+cl(o.name),'ADDRESS: '+[cl(o.street),cl(o.zip)+' '+cl(o.city),cl(o.country)].join(', '),'EMAIL: '+cl(o.email),'PHONE: '+cl(o.phone),'INSTAGRAM: '+cl(o.insta),'PAYMENT: '+o.pay,...CART.map(lineTxt),...(CREW?['DISCOUNT: CREW -'+discC()+' CHF / -'+discE()+' EUR']:[]),'SHIPPING: '+SHIP+' CHF / '+SHIP+' EUR','TOTAL: '+totC()+' CHF / '+totE()+' EUR (incl. shipping)',o.note&&o.note.trim()?'Customer note: '+o.note.trim():''].filter(Boolean).join(' | ');
+  const note=['WEBSHOP ORDER'+(lastOrder?' '+lastOrder.nr:'')+(CREW?' '+CP.label.toUpperCase():''),'CUSTOMER: '+cl(o.pre)+' '+cl(o.name),'ADDRESS: '+[cl(o.street),cl(o.zip)+' '+cl(o.city),cl(o.country)].join(', '),'EMAIL: '+cl(o.email),'PHONE: '+cl(o.phone),'INSTAGRAM: '+cl(o.insta),'PAYMENT: '+o.pay,...CART.map(lineTxt),...(CREW?['DISCOUNT: '+CP.label.toUpperCase()+' -'+discC()+' CHF / -'+discE()+' EUR']:[]),'SHIPPING: '+SHIP+' CHF / '+SHIP+' EUR','TOTAL: '+totC()+' CHF / '+totE()+' EUR (incl. shipping)',o.note&&o.note.trim()?'Customer note: '+o.note.trim():''].filter(Boolean).join(' | ');
   add(F.note,note);
   return P;
 }
@@ -1636,13 +1636,13 @@ function orderUrl(o){
 }
 cartBtn.hidden=true;
 Object.assign(TR,{'Drop open · Orders are open now · Shipping flat CHF 10':'Drop offen · Jetzt bestellen · Versand pauschal CHF 10'});
-Object.assign(TR,{'Crew access · every piece is open for you':'Crew-Zugang · alles ist für dich offen'});
+Object.assign(TR,{'Crew access · every piece is open for you':'Crew-Zugang · alles ist für dich offen','Creator access · every piece is open for you':'Creator-Zugang · alles ist für dich offen','Creator discount':'Creator-Rabatt','Creator discount applied':'Creator-Rabatt angewendet'});
 Object.assign(TR,{'Drop open · closes in':'Drop offen · schliesst in','Drop opens in':'Drop öffnet in','Closes in':'Schliesst in','Opens in':'Öffnet in','Shipping flat CHF 15':'Versand pauschal CHF 15','New: FULL SEND Essentials':'Neu: FULL SEND Essentials','Shop open · made to order · free shipping from CHF 150':'Shop offen · auf Bestellung gefertigt · gratis Versand ab CHF 150','Free shipping from CHF 150':'Gratis Versand ab CHF 150','Free from CHF 150':'Gratis ab CHF 150','Free':'Gratis'});
 let DROP_CLOSE=0,DROP_START=0;
 const cdFmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h>=48?Math.floor(h/24)+'d '+p(h%24):p(h))+':'+p(m)+':'+p(x)};
 function dropTick(){
   const now=Date.now(),n=document.querySelector('.notice'),pill=document.getElementById('dropPill');
-  if(DROP_OPEN&&CREW){if(n)n.innerHTML=`<span>${t('Crew access · every piece is open for you')}</span>`;if(pill)pill.hidden=true;return}
+  if(DROP_OPEN&&CREW){if(n)n.innerHTML=`<span>${t(CP.label+' access · every piece is open for you')}</span>`;if(pill)pill.hidden=true;return}
   if(DROP_OPEN){
     const left=DROP_CLOSE-now;
     if(left<=0){location.reload();return}
