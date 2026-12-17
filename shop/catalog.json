@@ -19,7 +19,6 @@
   "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
   "pct": 20,
   "perItem": {
-   "estrain": 10,
    "estrainfs": 10,
    "estee": 8,
    "min": 30,
@@ -343,32 +342,6 @@
    },
    "pilot": false
   },
-  "estrain": {
-   "name": "Trainer Essentials",
-   "chf": 55,
-   "kg": 0.7,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "heather": "Heather Grey",
-    "navy": "French Navy",
-    "green": "Bottle Green",
-    "desert": "Desert Dust",
-    "burgundy": "Burgundy"
-   },
-   "pilot": false
-  },
   "estrainfs": {
    "name": "Trainer Essentials Logo",
    "chf": 55,
@@ -644,7 +617,6 @@
     "vest": 16,
     "jk": 19,
     "estee": 10,
-    "estrain": 15,
     "estrainfs": 15,
     "boxy": 16,
     "flhood": 18,
