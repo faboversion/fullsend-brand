@@ -575,6 +575,28 @@
    },
    "pilot": false,
    "limit": 27
+  },
+  "bottle5": {
+   "name": "Bottle 500 ml",
+   "chf": 35,
+   "kg": 0.3,
+   "sizes": null,
+   "sizeLabel": "Size",
+   "colors": {
+    "clear": "Nordic Black"
+   },
+   "pilot": false
+  },
+  "bottle9": {
+   "name": "Bottle 900 ml",
+   "chf": 42,
+   "kg": 0.4,
+   "sizes": null,
+   "sizeLabel": "Size",
+   "colors": {
+    "clear": "Nordic Black"
+   },
+   "pilot": false
   }
  },
  "coupons": [
@@ -607,7 +629,9 @@
     "hpcap": 27,
     "hpnav": 24,
     "hpdisc": 24,
-    "hptee": 22
+    "hptee": 22,
+    "bottle5": 25,
+    "bottle9": 25
    }
   }
  ],
@@ -895,9 +919,13 @@
   "bomber": 33504,
   "stepp": 41654,
   "cap": 27387,
-  "bottle": 27286
+  "bottle": 27286,
+  "bottle5": 27286,
+  "bottle9": 27286
  },
  "dsOne": {
-  "bottle": "700 ml"
+  "bottle": "700 ml",
+  "bottle5": "500 ml",
+  "bottle9": "900 ml"
  }
 }
