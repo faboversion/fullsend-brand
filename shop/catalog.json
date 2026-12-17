@@ -869,5 +869,35 @@
     }
    }
   }
+ },
+ "ds": {
+  "sw": 33446,
+  "vest": 34719,
+  "jk": 33479,
+  "ws-tee": 22315,
+  "hpcruiser": 28123,
+  "hpnav": 34645,
+  "hpdisc": 33608,
+  "hptee": 22315,
+  "hpcap": 27387,
+  "boxy": 38724,
+  "flhood": 28123,
+  "fltrain": 38611,
+  "flfree": 22315,
+  "flcap": 27387,
+  "estee": 22315,
+  "estrainfs": 38611,
+  "min": 22315,
+  "free": 22315,
+  "hood": 28123,
+  "soft": 33608,
+  "trek": 33633,
+  "bomber": 33504,
+  "stepp": 41654,
+  "cap": 27387,
+  "bottle": 27286
+ },
+ "dsOne": {
+  "bottle": "700 ml"
  }
 }
