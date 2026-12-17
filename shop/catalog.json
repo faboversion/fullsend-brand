@@ -19,11 +19,9 @@
   "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
   "pct": 20,
   "perItem": {
-   "espolo": 10,
    "estrain": 10,
    "estrainfs": 10,
    "estee": 8,
-   "estrek": 10,
    "min": 30,
    "free": 30,
    "boxy": 15,
@@ -318,57 +316,6 @@
    },
    "pilot": false,
    "limit": 5
-  },
-  "espolo": {
-   "name": "Polo Prepster",
-   "chf": 49,
-   "kg": 0.25,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "khaki": "Khaki",
-    "glazed": "Glazed Green",
-    "navy": "French Navy",
-    "burgundy": "Burgundy",
-    "white": "White",
-    "nispero": "Nispero",
-    "latte": "Latte"
-   },
-   "pilot": false
-  },
-  "estrek": {
-   "name": "Fleece Trekker",
-   "chf": 79,
-   "kg": 0.8,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black",
-    "navy": "French Navy",
-    "desert": "Desert Dust"
-   },
-   "pilot": false
   },
   "estee": {
    "name": "Shirt Freestyler Essentials",
@@ -696,8 +643,6 @@
     "sw": 21,
     "vest": 16,
     "jk": 19,
-    "espolo": 17,
-    "estrek": 11,
     "estee": 23,
     "estrain": 15,
     "estrainfs": 15,
