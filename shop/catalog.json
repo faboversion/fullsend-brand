@@ -21,7 +21,7 @@
   "perItem": {
    "estrainfs": 10,
    "estee": 8,
-   "min": 30,
+   "min": 17,
    "free": 30,
    "boxy": 15,
    "soft": 18,
@@ -602,7 +602,7 @@
    "label": "Creator",
    "pct": 20,
    "perItem": {
-    "min": 29,
+    "min": 17,
     "free": 29,
     "hood": 18,
     "hoodmin": 18,
