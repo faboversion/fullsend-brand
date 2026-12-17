@@ -176,6 +176,8 @@
    "sizeLabel": "Size",
    "colors": {
     "black": "Black",
+    "navy": "French Navy",
+    "olive": "Khaki",
     "desert": "Desert Dust"
    },
    "pilot": false
