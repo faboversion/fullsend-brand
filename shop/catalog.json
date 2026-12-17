@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-17",
  "drop": {
   "name": "FULL SEND Shop",
   "open": "2026-12-08T17:50:00+01:00",
@@ -7,8 +7,8 @@
  },
  "currency": "chf",
  "shipping": {
-  "chf": 15,
-  "freeFrom": 150,
+  "chf": 19,
+  "freeFrom": 250,
   "europe": 30,
   "world": 30,
   "worldHeavy": 55,
