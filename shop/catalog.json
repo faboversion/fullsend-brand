@@ -485,7 +485,8 @@
     "stone": "Stone",
     "black": "Black",
     "greenbay": "Green Bay",
-    "heritage": "Heritage Brown"
+    "heritage": "Heritage Brown",
+    "burgundy": "Burgundy"
    },
    "pilot": true,
    "limit": 27
@@ -751,7 +752,8 @@
      "stone": "Stone",
      "black": "Black",
      "greenbay": "Green Bay",
-     "heritage": "Heritage Brown"
+     "heritage": "Heritage Brown",
+     "burgundy": "Burgundy"
     },
     "pilot": true,
     "limit": 27,
