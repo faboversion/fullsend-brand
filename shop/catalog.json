@@ -99,28 +99,6 @@
    },
    "pilot": false
   },
-  "hoodmin": {
-   "name": "Hoodie Minimal",
-   "chf": 60,
-   "kg": 0.7,
-   "sizes": [
-    "XXS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL"
-   ],
-   "sizeLabel": "Size",
-   "colors": {
-    "black": "Black"
-   },
-   "pilot": false
-  },
   "soft": {
    "name": "Softshell Discoverer",
    "chf": 105,
@@ -605,7 +583,6 @@
     "min": 17,
     "free": 17,
     "hood": 18,
-    "hoodmin": 18,
     "soft": 15,
     "trek": 13,
     "bomber": 13,
