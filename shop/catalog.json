@@ -13,7 +13,8 @@
   "world": 30,
   "worldHeavy": 55,
   "heavyFromKg": 2,
-  "packKg": 0.2
+  "packKg": 0.2,
+  "pickup": true
  },
  "crew": {
   "sha256": "8efe9f598b709624c54a65a21e01e60c8458840daf42620eff4d49900632cd5b",
