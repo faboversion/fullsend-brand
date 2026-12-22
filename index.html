@@ -396,6 +396,8 @@ dialog::backdrop{background:rgba(8,7,6,.78);backdrop-filter:blur(4px)}
 .drop .price{color:var(--burgundy-fg)}
 .buy{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px}
 .buy .bp{font:800 26px/1 var(--display);font-stretch:115%}
+small .eur{font-size:1em!important}
+.eur{font:500 .62em var(--mono);color:var(--muted);letter-spacing:.02em;margin-left:8px;white-space:nowrap}
 .buy .bp small{font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;margin-left:8px}
 .buy .lbl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .sizes{display:flex;flex-wrap:wrap;gap:6px}
@@ -1107,7 +1109,7 @@ let SOLD=new Set();let DSO={};const dsOut=(id,c,s)=>((DSO[id]||{})[c]||[]).inclu
 function card(p){
   const el=document.createElement('article');el.className='prod';
   el.innerHTML=`<button class="plate" aria-label="${L==='de'?esc(p.name)+' ansehen':'View '+esc(p.name)}"></button>
-   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">${SHOP[p.id].szChf?t('from')+' ':''}CHF ${SHOP[p.id].szChf?Math.min(...Object.values(SHOP[p.id].szChf)):SHOP[p.id].chf}.–</div>`:""}${UPC.has(p.id)?`<div class="lim">${esc(upLbl(p.id))}</div>`:LIMITED(p)?(SOLD.has(p.id)?`<div class="lim">${t('Sold out')}</div>`:`<div class="lim">${t('Limited to a few pieces')}</div>`):""}</div><div class="sw"></div></div>`;
+   <div class="row"><div><h3>${esc(p.name)}</h3><div class="sub"></div>${SHOP[p.id]?`<div class="price">${SHOP[p.id].szChf?t('from')+' ':''}CHF ${SHOP[p.id].szChf?Math.min(...Object.values(SHOP[p.id].szChf)):SHOP[p.id].chf}.– <span class="eur">${eur(SHOP[p.id].szChf?Math.min(...Object.values(SHOP[p.id].szChf)):SHOP[p.id].chf)}</span></div>`:""}${UPC.has(p.id)?`<div class="lim">${esc(upLbl(p.id))}</div>`:LIMITED(p)?(SOLD.has(p.id)?`<div class="lim">${t('Sold out')}</div>`:`<div class="lim">${t('Limited to a few pieces')}</div>`):""}</div><div class="sw"></div></div>`;
   const plate=el.querySelector('.plate'),sw=el.querySelector('.sw'),sub=el.querySelector('.sub');
   let vi=Math.max(0,p.mc?p.v.findIndex(v=>v.c===p.mc):0),picked=false;
   const render=()=>{
@@ -1440,8 +1442,10 @@ let CART=[];try{CART=JSON.parse(localStorage.getItem('fs-cart')||'[]')}catch(e){
 const saveCart=()=>{try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(e){};paintBadge()};
 const money=n=>Number.isInteger(n)?n+'.–':n.toFixed(2);
 const chf=n=>'CHF '+money(n);
-const eu=n=>'';
-const both=(c,e)=>chf(c);
+const FX=1.07;/* CHF->EUR, approx. (Dec 2026). Customers pay in CHF; Stripe shows the exact amount in their currency. */
+const eur=n=>'≈ € '+Math.round(n*FX);
+const eu=n=>n?eur(n):'';
+const both=(c,e)=>chf(c)+' <small class="eur">'+eur(c)+'</small>';
 CART.forEach(x=>{x.q=1;if(!x.eur&&SHOP[x.id])x.eur=SHOP[x.id].eur});CART=CART.filter((x,i)=>CART.findIndex(y=>y.k===x.k)===i);
 const cartN=()=>CART.length,cartT=()=>CART.reduce((a,x)=>a+x.chf,0),cartE=()=>CART.reduce((a,x)=>a+(x.eur||0),0);
 /* ---------- Crew coupon ---------- */
@@ -1473,13 +1477,13 @@ Object.assign(TR,{"Coupon code":"Gutscheincode","Apply":"Einlösen","Remove":"En
 const shipLeft=()=>Math.max(0,r2(SHIP_FREE-(cartT()-discC())));
 const fsBar=()=>{if(!CART.length||ZONE!=='eu')return'';const l=shipLeft(),p=Math.min(100,Math.round((SHIP_FREE-l)/SHIP_FREE*100));return l>0?`<div class="fsb">${t('Only')} <b>${chf(l)}</b> ${t('more for free shipping')}<div class="tr" aria-hidden="true"><i style="width:${p}%"></i></div></div>`:`<div class="fsb ok">✓ ${t('Free shipping unlocked')}<div class="tr" aria-hidden="true"><i style="width:100%"></i></div></div>`};
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zone]');if(!z)return;ZONE=z.dataset.zone==='world'||z.dataset.zone==='eur'||(z.dataset.zone==='pickup'&&PICKUP)?z.dataset.zone:'eu';try{localStorage.setItem('fs-zone',ZONE)}catch(_){}drawCart()});
-const sumHTML=items=>`${fsBar()}<div class="st">${items?CART.map(x=>`<div class="sr"><span>${esc(x.n)}<small>${esc(t(x.cn))} · ${esc(x.s==='Yes'?t('One size'):t(x.s))}${x.pilot?' · '+esc(x.pilot):''}${x.custom?`<span class="cust-t">${t('Special request')} (+ CHF 5.–): ${esc(x.custom)}</span>`:''}</small></span><b>${chf(x.chf)}<small>${eu(x.eur)}</small></b></div>`).join(''):''}
-<div class="sr sub"><span>${t('Subtotal')}</span><b>${chf(cartT())}<small>${eu(cartE())}</small></b></div>
-${CREW?`<div class="sr dsc"><span>${t(CP.label+' discount')}</span><b>− ${chf(discC())}<small>− ${eu(discE())}</small></b></div>`:''}
-${credC()?`<div class="sr dsc"><span>${t('Credit')}<small>${esc(CREDIT.code)}</small></span><b>− ${chf(credC())}<small>− ${eu(credE())}</small></b></div>`:''}
+const sumHTML=items=>`${fsBar()}<div class="st">${items?CART.map(x=>`<div class="sr"><span>${esc(x.n)}<small>${esc(t(x.cn))} · ${esc(x.s==='Yes'?t('One size'):t(x.s))}${x.pilot?' · '+esc(x.pilot):''}${x.custom?`<span class="cust-t">${t('Special request')} (+ CHF 5.–): ${esc(x.custom)}</span>`:''}</small></span><b>${chf(x.chf)}<small>${eu(x.chf)}</small></b></div>`).join(''):''}
+<div class="sr sub"><span>${t('Subtotal')}</span><b>${chf(cartT())}<small>${eu(cartT())}</small></b></div>
+${CREW?`<div class="sr dsc"><span>${t(CP.label+' discount')}</span><b>− ${chf(discC())}<small>− ${eu(discC())}</small></b></div>`:''}
+${credC()?`<div class="sr dsc"><span>${t('Credit')}<small>${esc(CREDIT.code)}</small></span><b>− ${chf(credC())}<small>− ${eu(credC())}</small></b></div>`:''}
 <div class="zone" role="radiogroup" aria-label="${t('Delivery to')}"><span>${t('Delivery to')}</span><button type="button" role="radio" data-zone="eu" aria-checked="${ZONE==='eu'}">${t('Switzerland & EU')}</button><button type="button" role="radio" data-zone="eur" aria-checked="${ZONE==='eur'}">${t('Rest of Europe')}</button><button type="button" role="radio" data-zone="world" aria-checked="${ZONE==='world'}">${t('Rest of the world')}</button>${PICKUP?`<button type="button" role="radio" style="flex:1 1 100%" data-zone="pickup" aria-checked="${ZONE==='pickup'}">${t('Pickup / personal handover')}</button>`:''}</div>
 ${ZONE==='pickup'&&PICKUP?`<div class="sr"><span>${t('Pickup / personal handover')}<small>${t('Only if we know each other personally. No shipping: you pick it up or I bring it by. We will arrange it by message after your order.')}</small></span><b>${t('Free')}</b></div>`:`<div class="sr"><span>${shipC()?t(ZONE==='world'?'Shipping worldwide (flat rate)':'Shipping (flat rate)'):t('Shipping')}<small>${ZONE==='world'?t('CHF 30 up to 2 kg, CHF 55 above (e.g. three hoodies). Import duties may apply on delivery.'):ZONE==='eur'?t('UK, Norway and other countries outside the EU. Import duties may apply on delivery.'):shipC()?t('Free shipping from CHF 250'):t('Free from CHF 250')}</small></span><b>${shipC()?chf(shipC()):t('Free')}${shipC()?`<small>${eu(shipC())}</small>`:''}</b></div>`}
-<div class="sr gt"><span>${t('Total')}</span><b>${chf(totC())}<small>${eu(totE())}</small></b></div></div>`;
+<div class="sr gt"><span>${t('Total')}</span><b>${chf(totC())}<small>${eu(totC())}</small></b></div></div>`;
 Object.assign(TR,{"Sorry, this size just sold out. We removed it from your cart.":"Sorry, diese Grösse ist gerade ausverkauft. Wir haben sie aus deinem Warenkorb entfernt.","Subtotal":"Zwischensumme","New":"Neu","New in":"Neu","FULL SEND Essentials · zip jacket, small FS badge":"FULL SEND Essentials · Zip-Jacke, kleines FS-Badge","FULL SEND Essentials · FS badge on the chest":"FULL SEND Essentials · FS-Badge auf der Brust","FULL SEND Essentials · small FS badge":"FULL SEND Essentials · kleines FS-Badge","FULL SEND Essentials · small chest logo":"FULL SEND Essentials · kleines Brustlogo","Small FS badge printed on the chest":"Kleines FS-Badge auf der Brust","Regular fit, unisex":"Regular Fit, unisex","Flat-knit rib collar and sleeve cuffs":"Kragen und Ärmelbündchen in Flachstrick-Rippe","Two-button placket in matching colour":"Knopfleiste mit zwei Knöpfen in Stofffarbe","Reinforced side slits":"Verstärkte Seitenschlitze","Panel washed for a soft hand":"Panel Washed für einen weichen Griff","100% organic cotton piqué, 240 g/m²":"100 % Bio-Baumwolle, Piqué, 240 g/m²","This colour is sold out at the moment. Choose another colour.":"Diese Farbe ist im Moment ausverkauft. Wähle eine andere Farbe."});
 const cartBtn=document.getElementById('cartBtn');
 function paintBadge(){cartBtn.querySelector('b').textContent=cartN();cartBtn.querySelector('.t').textContent=t('Cart')}
@@ -1488,14 +1492,14 @@ cartBtn.onclick=()=>openCart();
 /* buy block inside the product dialog */
 function renderBuy(p,vi){
   const box=document.getElementById('dlgBuy');const S=SHOP[p.id];if(!S){box.innerHTML='';return}
-  if(!DROP_OPEN){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Ordering closed')}</button><p class="closedmsg">${t('The drop is over. You can order again at the next drop. Info in the')} <a href="${IG_COMMUNITY}" target="_blank" rel="noopener">${t('FULL SEND community on Instagram')}</a>.</p>`;return}
-  if(UPC.has(p.id)&&!S.coord){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${esc(upLbl(p.id))}</button><p class="closedmsg">${p.cat==='Home Point'?t('The HOME POINT special edition can be ordered from 28 December. Limited to 27 pieces.'):t('The FIRST LIGHT special edition can be ordered from 1 February 2027.')}</p>`;return}
-  if(SOLD.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This limited piece is sold out.')}</p>`;return}
-  if(p.v[vi]&&(p.v[vi].so||dsAll(p.id,p.v[vi].c))){box.innerHTML=`<div class="bp">${chf(S.chf)}</div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This colour is sold out at the moment. Choose another colour.')}</p>`;return}
+  if(!DROP_OPEN){box.innerHTML=`<div class="bp">${chf(S.chf)}<span class="eur">${eur(S.chf)}</span></div><button type="button" class="btn add" disabled aria-disabled="true">${t('Ordering closed')}</button><p class="closedmsg">${t('The drop is over. You can order again at the next drop. Info in the')} <a href="${IG_COMMUNITY}" target="_blank" rel="noopener">${t('FULL SEND community on Instagram')}</a>.</p>`;return}
+  if(UPC.has(p.id)&&!S.coord){box.innerHTML=`<div class="bp">${chf(S.chf)}<span class="eur">${eur(S.chf)}</span></div><button type="button" class="btn add" disabled aria-disabled="true">${esc(upLbl(p.id))}</button><p class="closedmsg">${p.cat==='Home Point'?t('The HOME POINT special edition can be ordered from 28 December. Limited to 27 pieces.'):t('The FIRST LIGHT special edition can be ordered from 1 February 2027.')}</p>`;return}
+  if(SOLD.has(p.id)){box.innerHTML=`<div class="bp">${chf(S.chf)}<span class="eur">${eur(S.chf)}</span></div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This limited piece is sold out.')}</p>`;return}
+  if(p.v[vi]&&(p.v[vi].so||dsAll(p.id,p.v[vi].c))){box.innerHTML=`<div class="bp">${chf(S.chf)}<span class="eur">${eur(S.chf)}</span></div><button type="button" class="btn add" disabled aria-disabled="true">${t('Sold out')}</button><p class="closedmsg">${t('This colour is sold out at the moment. Choose another colour.')}</p>`;return}
   const v=p.v[vi];const entry=S.e[v.c];
   let size=null,q=1,pilot=false;
   const rec=(()=>{const a=parseFloat(String(ffW.value).replace(',','.')),b=parseFloat(String(ffL.value).replace(',','.'));if(!CHART[p.id]||!(a>=30&&b>=40))return null;const r=matchP(p,a,b);return r&&r.best.s})();
-  box.innerHTML=`<div class="bp">${chf(S.chf)}<small>${t('Made to order · delivery in about 2–3 weeks')}</small></div>
+  box.innerHTML=`<div class="bp">${chf(S.chf)}<span class="eur">${eur(S.chf)}</span><small>${t('Made to order · delivery in about 2–3 weeks')}</small></div>
    ${S.sz?`<div class="lbl">${t(S.szLabel||'Size')}${rec?` · ${t('Fit finder says')} <b style="color:var(--desert)">${rec}</b>`:''}</div><div class="sizes"></div>`:`<div class="lbl">${t('One size')}</div>`}
    ${S.coord?`<div class="cust coord"><div class="lbl" style="margin:0">${t('Sleeve print')}</div><label class="opt"><input type="radio" name="crd" class="cw1" checked> ${t('With my coordinates')}</label><input class="fin cin" inputmode="decimal" maxlength="60" placeholder="46.705007, 7.450596" aria-label="${t('Your coordinates')}"><p class="hint">${t('Your own home point: in Google Maps, long-press your spot and copy the two numbers. Printed with up to 6 decimals.')}</p><label class="opt"><input type="radio" name="crd" class="nc"> ${t('Without coordinates (same price)')}</label></div>`:''}
    ${S.pilot?`<label class="opt"><input type="checkbox" class="pc"> ${t('Pilot name on the front')}</label><input class="fin pn" placeholder="${t('Pilot name')}" hidden maxlength="30">`:''}
@@ -1503,7 +1507,7 @@ function renderBuy(p,vi){
    <div class="row2"><button type="button" class="btn add">${t('Add to cart')}</button></div><p class="msg" aria-live="polite"></p>`;
   const add=box.querySelector('.add'),msg=box.querySelector('.msg');
   if(UPC.has(p.id)){add.disabled=true;add.setAttribute('aria-disabled','true');add.textContent=upLbl(p.id);msg.textContent=t('The HOME POINT special edition can be ordered from 28 December. Limited to 27 pieces.')}
-  if(S.sz){const sz=box.querySelector('.sizes');S.sz.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=t(s);b.setAttribute('aria-pressed','false');if(S.szId?((DSO[S.szId[s]]||{})[v.c]||[]).length>0:dsOut(p.id,v.c,s)){b.disabled=true;b.title=t('Sold out');b.setAttribute('aria-label',t(s)+', '+t('Sold out'))}b.onclick=()=>{size=s;[...sz.children].forEach(x=>x.setAttribute('aria-pressed',x===b));msg.textContent='';if(S.szChf){const bp=box.querySelector('.bp');if(bp&&bp.firstChild)bp.firstChild.textContent=chf(S.szChf[s])}};sz.appendChild(b)});if(S.szDef){const bb=[...sz.children][S.sz.indexOf(S.szDef)];if(bb&&!bb.disabled)bb.click()}
+  if(S.sz){const sz=box.querySelector('.sizes');S.sz.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=t(s);b.setAttribute('aria-pressed','false');if(S.szId?((DSO[S.szId[s]]||{})[v.c]||[]).length>0:dsOut(p.id,v.c,s)){b.disabled=true;b.title=t('Sold out');b.setAttribute('aria-label',t(s)+', '+t('Sold out'))}b.onclick=()=>{size=s;[...sz.children].forEach(x=>x.setAttribute('aria-pressed',x===b));msg.textContent='';if(S.szChf){const bp=box.querySelector('.bp');if(bp&&bp.firstChild){bp.firstChild.textContent=chf(S.szChf[s]);const e=bp.querySelector('.eur');if(e)e.textContent=eur(S.szChf[s])}}};sz.appendChild(b)});if(S.szDef){const bb=[...sz.children][S.sz.indexOf(S.szDef)];if(bb&&!bb.disabled)bb.click()}
     if(rec&&S.sz.includes(rec))[...sz.children][S.sz.indexOf(rec)].click()}
   else size=S.one;
   const pc=box.querySelector('.pc'),pn=box.querySelector('.pn');
