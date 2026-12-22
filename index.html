@@ -1640,10 +1640,13 @@ let DROP_CLOSE=0,DROP_START=0;
 const cdFmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h>=48?Math.floor(h/24)+'d '+p(h%24):p(h))+':'+p(m)+':'+p(x)};
 function flashUI(){if(CREW||!flashOn())return;document.querySelectorAll('.fbadge').forEach(b=>{const v=t('Open now · until 22 Dec, 19:00');if(b.textContent!==v){b.removeAttribute('data-i');b.textContent=v;b.style.background='#E1251B';b.style.color='#fff'}})}
 Object.assign(TR,{'Pickup / personal handover':'Abholung / persönliche Übergabe','Only if we know each other personally. No shipping: you pick it up or I bring it by. We will arrange it by message after your order.':'Nur wenn wir uns persönlich kennen. Kein Versand: du holst ab oder ich bringe es vorbei. Wir machen das nach der Bestellung per Nachricht ab.'});
+Object.assign(TR,{'Special edition, 27 pieces each':'Special Edition, 27 Stück pro Teil','now live · 27 pieces each':'jetzt bestellbar · 27 Stück pro Teil','Available now · 27 pieces each':'Jetzt bestellbar · 27 Stück pro Teil'});
 Object.assign(TR,{'Christmas window: First Light & Home Point open':'Weihnachtsfenster: First Light & Home Point offen','Christmas window: First Light & Home Point':'Weihnachtsfenster: First Light & Home Point','closes in':'schliesst in','opens in':'öffnet in','Open now · until 22 Dec, 19:00':'Jetzt offen · bis 22. Dez., 19:00','Delivery in the new year':'Lieferung im neuen Jahr'});
 function dropTick(){
   const now=Date.now(),n=document.querySelector('.notice'),pill=document.getElementById('dropPill');
   flashUI();
+  {const HPO=Date.parse('2026-12-28T00:00:00+01:00');if(now>=HPO)document.querySelectorAll('.fbadge').forEach(b=>{if(/28|Dezember|December/.test(b.textContent)){b.removeAttribute('data-i');b.textContent=t('Available now · 27 pieces each')}});if(!CREW&&now<HPO&&HPO-now<4*864e5&&!flashOn()){if(n)n.innerHTML=`<a href="#homepoint" style="color:inherit;text-decoration:none"><span><b>HOME POINT</b> · ${t('Special edition, 27 pieces each')} · ${t('opens in')} <b class="cdn">${cdFmt(HPO-now)}</b></span></a>`;if(pill)pill.hidden=true;setTimeout(dropTick,1000-(Date.now()%1000)+20);return}
+   if(!CREW&&now>=HPO&&now-HPO<3*864e5){if(n)n.innerHTML=`<a href="#homepoint" style="color:inherit;text-decoration:none"><span><b>HOME POINT</b> · ${t('now live · 27 pieces each')}</span></a>`;if(pill)pill.hidden=true;if(HPO-now>-5000)setTimeout(()=>location.reload(),1500);return}}
   if(!CREW&&(now<FLASH.open&&FLASH.open-now<36*36e5||flashOn())){const on=flashOn(),left=(on?FLASH.close:FLASH.open)-now;
     if(left<=0){location.reload();return}
     if(n)n.innerHTML=`<a href="#homepoint" style="color:inherit;text-decoration:none"><span><b>${t(on?'Christmas window: First Light & Home Point open':'Christmas window: First Light & Home Point')}</b> · ${t(on?'closes in':'opens in')} <b class="cdn">${cdFmt(left)}</b> · ${t('Delivery in the new year')}</span></a>`;if(pill)pill.hidden=true;
@@ -1665,7 +1668,7 @@ function dropTick(){
 }
 fetch('/shop/catalog.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
   Object.entries(Object.assign({},(c.upcoming&&c.upcoming.products)||{},c.products||{})).forEach(([id,x])=>{if(x&&typeof x.kg==='number')KG[id]=x.kg});
-  UPC=CREW?new Set():new Set(Object.keys((c.upcoming&&c.upcoming.products)||{}));if(!CREW){FLASH.ids.forEach(i=>flashOn()?UPC.delete(i):UPC.add(i))}Object.entries((c.upcoming&&c.upcoming.products)||{}).forEach(([id,x])=>{if(x.opensText)UPCT[id]=x.opensText});if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
+  UPC=CREW?new Set():new Set(Object.entries((c.upcoming&&c.upcoming.products)||{}).filter(([id,x])=>!(x.opens&&Date.parse(x.opens)<=Date.now())).map(([id])=>id));if(!CREW&&flashOn()){FLASH.ids.forEach(i=>UPC.delete(i))}Object.entries((c.upcoming&&c.upcoming.products)||{}).forEach(([id,x])=>{if(x.opensText)UPCT[id]=x.opensText});if(UPC.size){CART=CART.filter(x=>!UPC.has(x.id));try{localStorage.setItem('fs-cart',JSON.stringify(CART))}catch(_){}}
   PICKUP=!!(c.shipping&&c.shipping.pickup);if(!PICKUP&&ZONE==='pickup')ZONE='eu';const d=c.drop||{},now=Date.now();
   DROP_START=d.open?Date.parse(d.open):0;DROP_CLOSE=d.close?Date.parse(d.close):0;
   DROP_OPEN=!!(d.open&&d.close&&now>=DROP_START&&now<DROP_CLOSE);
